@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { MenuIcon } from "lucide-react";
 import { cs } from "@/content/cs";
 import { NAV_SECTIONS, sectionNumber } from "@/lib/sections";
-import { CONTACT_FIRST_FIELD_ID, isModifiedClick, scrollToSection } from "@/lib/navigate";
+import { CONTACT_FOCUS_ID, isModifiedClick, scrollToSection } from "@/lib/navigate";
 import {
   Sheet,
   SheetContent,
@@ -76,7 +76,7 @@ export function MobileNav() {
           </ul>
         </nav>
         <div className="border-t border-rule bg-paper p-6">
-          <ContactLink className="w-full" size="lg" onNavigate={() => go("kontakt", CONTACT_FIRST_FIELD_ID)}>
+          <ContactLink className="w-full" size="lg" onNavigate={() => go("kontakt", CONTACT_FOCUS_ID)}>
             {cs.nav.cta}
           </ContactLink>
         </div>

@@ -14,8 +14,10 @@ Co se skutečně stalo, jaký je stav a proč. Pravidla formátu jsou v `pravidl
 
 Znovu se otevírají jen na výslovný pokyn zadavatele.
 
+- **2026-12-07** – Sekce Kontakt má dvě rovnocenné záložky: „Rezervovat hovor“ (výchozí) a „Napsat zprávu“ (původní formulář). Rezervace je 60minutový hovor s Kryštofem přes Google Meet, volné termíny jsou „Volno pro klienty“ v kalendáři ZakazIQ, rezervace se zapíše do ZakazIQ. Na hovoru Kryštof ukáže demo program, potom klient dostane přístup a vyzkouší si ho sám, zdarma. Zůstává jednostránkový web, žádná stránka /kontakt.
+- **2026-12-07** – Cílovka jsou účetní kanceláře, které ručně přepisují 500 a více faktur měsíčně. Nahrazuje „1 000+“. Kalkulačka startuje na 500 fakturách, pásma ve formuláři jsou do 500 / 500–1 000 / 1 000–3 000 / 3 000+.
 - **2026-12-07** – Cena je na webu: „od 35 000 Kč jednorázově (nejsem plátce DPH)“ a správa 1 499 Kč měsíčně (`showPrice: true`, `monthlyFee: 1499`). Nahrazuje rozhodnutí 2026-10-03 „kalkulačka bez ceny“.
-- **2026-12-07** – Kalkulačka je kalkulačka návratnosti: hrubá mzda × 1,338 (odvody) ÷ 140 produktivních h ÷ 60 = cena minuty × ušetřené minuty = Kč na faktuře. Výchozí 1 000 faktur, 42 500 Kč hrubého, 2 ušetřené minuty (opatrný odhad). Cílovka jsou kanceláře s 1 000+ fakturami. Čísla dodal zadavatel. Nahrazuje model „ruční přepis − kontrola“.
+- **2026-12-07** – Kalkulačka je kalkulačka návratnosti: hrubá mzda × 1,338 (odvody) ÷ 140 produktivních h ÷ 60 = cena minuty × ušetřené minuty = Kč na faktuře. Výchozí 500 faktur (od 2026-12-07 odpoledne, dřív 1 000), 42 500 Kč hrubého, 2 ušetřené minuty (opatrný odhad). Čísla dodal zadavatel. Nahrazuje model „ruční přepis − kontrola“.
 - **2026-12-07** – Na webu se nikde nezmiňuje Alteno, ani v příběhu zakladatele. Příběh začíná „Při hledání zakázek jsem volal hodně účetním kancelářím…“.
 - **2026-12-07** – Na webu nejsou značky za produktem (Alteno, Vizeon, ZakazIQ): žádný pás log ani sloupec značek v patičce. Nahrazuje brief 6.10 a 6.11. Jedinou výjimkou je kredit „Vyrobil VIZEON“ s odkazem na vizeon.cz ve spodním řádku patičky (pokyn zadavatele 2026-12-07).
 - **2026-10-05** – Hlavní adresa webu je `https://prvotka.cz` bez www (canonical, sitemapa, JSON-LD), `www` přesměrovává na ni.
@@ -46,6 +48,9 @@ Znovu se otevírají jen na výslovný pokyn zadavatele.
 
 Čekají na zadavatele. Po zodpovězení se smažou.
 
+- [ ] Rezervace hovoru před spuštěním: (1) nasadit endpointy v ZakazIQ (`/api/public/booking/prvotka` a `/slots`), (2) vygenerovat klíč, ve Vercelu ZakazIQ `PRVOTKA_API_KEY`, ve Vercelu Prvotky `ZAKAZIQ_BOOKING_KEY` (stejná hodnota), (3) v kalendáři ZakazIQ zadat „Volno pro klienty“, ze kterého se nabízejí celé hodiny, (4) v adminu ZakazIQ musí být připojený Google účet, jinak rezervace projdou bez Meetu a přijde jen oznámení, (5) ověřit naostro jednou testovací rezervací a smazat ji. Endpointy jsou v repu ZakazIQ hotové a otestované, necommitnuté (rozhodnutí R-183, DECISIONS #082, Meet přes `convertToMeeting`, limit GET 60/min a POST 5/10 min na IP návštěvníka).
+- [ ] Ochrana osobních údajů: nově jmenuje Neon (databáze systému pro zakázky) a Google (Kalendář, Meet) jako zpracovatele. Ověřit DPA a region Neonu, schválit text.
+- [ ] Navbar má pořád „Kontaktní formulář“, ale výchozí záložka v Kontaktu je rezervace. Přejmenovat na „Rezervovat hovor“? (souvisí s otázkou o popiscích výzvy níž)
 - [ ] Doména: ve Vercelu přepnout primární doménu z `www.prvotka.cz` na `prvotka.cz` (www → 308 na apex). Dokud se to nestane, canonical a sitemapa ukazují na URL, která přesměrovává. DNS u WEDOSu (2026-10-22 zkontrolováno, stále platí): na apexu chybí SPF pro Google Workspace (`v=spf1 include:_spf.google.com ~all`), DMARC je `p=none`, cíl `p=quarantine`. Navíc zapnout DKIM v Google Admin (Gmail → Ověřování e-mailů, selektor `google`) a do `sameAs` doplnit LinkedIn/Facebook do `site.profiles`. Volitelně `prvotka.com` jako přesměrování.
 - [ ] Příběh v sekci Proč to řešit: počet obvolaných kanceláří nebo skutečné citace účetních (se souhlasem)? Do té doby bez čísel a citací.
 - [ ] Vytěžování lokálně, nebo přes cloudové AI API (rozhoduje `site.dataStaysOnPremise`).
@@ -73,6 +78,8 @@ Znovu se otevírají jen na výslovný pokyn zadavatele.
 
 Aby to další session „neopravovala“ jako chybu.
 
+- **Rezervaci nejde zrušit ani přesunout odkazem z e-mailu.** Klient odpoví na potvrzovací e-mail, Kryštof to upraví v ZakazIQ. Doplnit až podle provozu.
+- **Pozvánka do kalendáře je příloha `.ics` (`METHOD:PUBLISH`) v e-mailu přes Resend**, ne pozvánka Google Kalendáře na e-mail klienta. Google událost s Meetem zakládá ZakazIQ bez hostů.
 - **Místo podnikání na webu není.** Zadavatel nechce adresu zveřejňovat (2026-10-04). Riziko: § 435 OZ pravděpodobně vyžaduje u podnikatele uvádět identifikační údaje včetně místa podnikání, ověřit u právníka nebo účetní. Neobnovovat placeholder, jen případně navrhnout řešení.
 - **Případová studie se nezobrazuje.** Dokud neexistují změřená data a souhlas klienta.
 - **FAQ otázky s `published: false`.** Čekají na odpovědi zadavatele.
@@ -98,6 +105,23 @@ Aby to další session „neopravovala“ jako chybu.
 - **IČO v ukázkách záměrně nemají platný kontrolní součet a účty mají kód banky 0000.** Nemůžou kolidovat se skutečnou firmou.
 
 ## Changelog
+
+### 2026-12-07 – Rezervace 60minutového hovoru napojená na kalendář ZakazIQ
+- **Co:** Sekce Kontakt má záložky „Rezervovat hovor“ a „Napsat zprávu“ (`ContactPanel.tsx`, Radix Tabs, obě záložky zůstávají připojené, takže přepnutí nesmaže rozepsané údaje). Rezervace (`BookingWidget.tsx`) má tři kroky: mřížka dnů po týdnech (Po–Ne, jen dny s volným časem jsou tlačítka, mezi nimi se chodí šipkami) s výběrem času → údaje (jméno, firma, e-mail, telefon, zpráva) → potvrzení s odkazem na Google Meet. Server Action `app/actions/booking.ts` bere termíny a zakládá rezervaci přes `lib/zakaziq.ts` (jen server, klíč `ZAKAZIQ_BOOKING_KEY`, termíny drží 30 s v paměti) a klientovi pošle potvrzení přes Resend s pozvánkou `.ics` (`lib/ics.ts`). Při obsazeném termínu se návštěvník vrátí k výběru a vyplněné údaje mu zůstanou. Nový úvodní odstavec pod nadpisem Kontaktu o demu, v „Co můžete čekat“ hovor 60 minut přes Google Meet a přístup do dema. `site.introCallLength = "60 minut"`. Výzvy v navbaru a mobilním menu přesouvají fokus na záložku rezervace (`CONTACT_FOCUS_ID`, `data-focus-id`). Zásady ochrany údajů doplněné o rezervace, Neon a Google, datum úpravy 7. 12. 2026.
+- **Proč:** Pokyn zadavatele: rezervační systém na 60minutový hovor jako na vizeon.cz, termíny podle kalendáře v ZakazIQ, ukázka dema zdarma.
+- **Dopad:** Na straně ZakazIQ vznikají dva nové endpointy (samostatné repo, viz Otevřené otázky). CSP beze změny (volání jde ze serveru). Bezpečnost: `.claude/security/STATE.md`, `DECISIONS.md` #007. Nové proměnné v `.env.example` a `AGENTS.md`. Ověřeno lokálně proti napodobenině API ZakazIQ: typy, lint, 47 testů (9 nových v `lib/booking.test.ts`), Chrome 1440 px celý průchod včetně „termín obsazený“, Chromium 360/768/1024 px bez vodorovného scrollu, 0 chyb v konzoli. Skutečné ZakazIQ, Google Meet ani odeslání potvrzení přes Resend zatím neověřené. Necommitnuto, nenasazeno.
+- **Soubory:** `src/components/sections/{ContactPanel,BookingWidget,Contact,ContactFormLoader,ContactForm}.tsx`, `src/app/actions/booking.ts`, `src/lib/{zakaziq,bookingSchema,ics,navigate}.ts`, `src/lib/booking.test.ts`, `src/components/layout/{ContactLink,MobileNav}.tsx`, `src/content/cs.ts`, `src/config/site.ts`, `.env.example`, `AGENTS.md`, `.claude/security/STATE.md`, `.claude/security/DECISIONS.md`, `memory/memory.md`
+
+### 2026-12-07 – Poptávky z formuláře do ZakazIQ
+- **Co:** Kontaktní formulář posílá poptávku souběžně do ZakazIQ (`POST /api/public/prvotka-leads`, nová funkce `sendLead` v `src/lib/zakaziq.ts`) a e-mailem přes Resend. V ZakazIQ vznikne nepotvrzená zakázka v inboxu Poptávky (typ „Poptávka z webu“, v popisu firma, faktur měsíčně, program, zpráva). Nová env `ZAKAZIQ_LEAD_KEY`. Rezervace hovoru už do kalendáře ZakazIQ chodily, beze změny. 5 nových testů.
+- **Proč:** Pokyn zadavatele: každá poptávka do ZakazIQ ke schválení, konzultace rovnou do kalendáře.
+- **Dopad:** Návštěvník dostane chybu, jen když selže ZakazIQ i e-mail. Bez klíče jde poptávka jen e-mailem (chyba v logu). Bez opakování, ať nevznikají duplicity. CSP beze změny. Ověřeno: typy, lint, 47 testů. Živý test proti ZakazIQ neproveden (chybí klíč), necommitnuto, nenasazeno.
+- **Soubory:** `src/lib/zakaziq.ts`, `src/app/actions/contact.ts`, `src/app/actions/contact.test.ts`, `.env.example`, `AGENTS.md`, `.claude/security/STATE.md`, `memory/memory.md`
+
+### 2026-12-07 – Cílovka 500+ faktur měsíčně
+- **Co:** Výchozí hodnota kalkulačky 1 000 → 500 faktur, značky posuvníku 500 / 1 000 / 3 000. Pásma objemu ve formuláři (schéma i popisky) `do-500`, `500-1000`, `1000-3000`, `3000+` místo `do-200` … `1500+`. Text karty „Žádný poplatek za doklad“: „pět set faktur, nebo pět tisíc“ místo „sto, nebo tři tisíce“. `PROJECT-BRIEF.md` 50: cílová skupina 500+. Testy upravené, přidaný test výchozích 500 faktur.
+- **Proč:** Pokyn zadavatele: prodáváme kancelářím, které přepisují 500 a více faktur měsíčně.
+- **Dopad:** Výchozí výsledek kalkulačky je skromnější: 6 770 Kč měsíčně, po správě 5 271 Kč, návratnost 6,6 měsíce (při 1 000 fakturách 2,9 měsíce). Poptávky odeslané po nasazení mají nová pásma, starší e-maily mají stará. CSP beze změny. Ověřeno: typy, lint, 33 testů. Prohlížeč, build ani nasazení neověřeny, necommitnuto.
 
 ### 2026-12-07 – Kalkulačka návratnosti s cenou od 35 000 Kč a správou 1 499 Kč
 - **Co:** Kalkulačka přestavěná. Vstupy: počet faktur (300–10 000, nelineární posuvník + rychlá volba 500 / 1 000 / 3 000 / 10 000), hrubá mzda účetní, ušetřené minuty na faktuře. Pod vstupy „Jak počítám“ jako páska kalkulačky (×1,338 → ÷140 → ÷60 → ×2 min = 13,54 Kč na faktuře). Vpravo: kolik přepisování stojí ročně + hodiny, pracovní dny a podíl úvazku; měsíční výkaz ušetřená práce − správa = zůstane; cena „od 35 000 Kč“, návratnost (pod měsíc ve dnech), výsledek za 3 roky; graf čistého výsledku za 36 měsíců (pod nulou „splácíte cenu“, nad nulou „čistý zisk“, bod „vráceno“, ovládání myší, dotykem, klávesnicí). Když úspora nepokryje správu, kalkulačka to řekne. Nový `BalanceChart.tsx`, `SavingsChart.tsx` smazán, `savings.ts` a testy přepsané. Cena „od“ i ve FAQ, v řádku Cena v Co vám to přinese, v JSON-LD (`minPrice`, bez DPH) a v `/llms.txt`.

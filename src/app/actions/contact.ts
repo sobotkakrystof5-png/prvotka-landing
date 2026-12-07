@@ -10,6 +10,7 @@ import {
   type ContactResult,
 } from "@/lib/contactSchema";
 import { escapeHtml, toSingleLine } from "@/lib/escapeHtml";
+import { sendLead } from "@/lib/zakaziq";
 
 /**
  * Příjem kontaktního formuláře (brief, část 8).
@@ -23,6 +24,9 @@ import { escapeHtml, toSingleLine } from "@/lib/escapeHtml";
  * - Klíč `RESEND_API_KEY` jen na serveru, nikdy `NEXT_PUBLIC_`.
  * - Vstupy se v e-mailu escapují, nikdy se nevkládají jako HTML.
  * - Návštěvník vidí obecnou chybu, do logu jde jen typ chyby, žádné osobní údaje.
+ * - Poptávka jde dvěma cestami souběžně: do ZakazIQ (inbox Poptávky ke
+ *   schválení, `lib/zakaziq.ts`) a e-mailem přes Resend. Návštěvník dostane
+ *   chybu, jen když selžou obě, jinak se poptávka neztratí.
  */
 export async function sendContact(raw: unknown): Promise<ContactResult> {
   if (typeof raw !== "object" || raw === null) {
@@ -50,17 +54,8 @@ export async function sendContact(raw: unknown): Promise<ContactResult> {
     return { ok: false, error: "too-fast" };
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  if (!apiKey || !to || !from) {
-    console.error("[contact] Chybí RESEND_API_KEY, CONTACT_TO_EMAIL nebo CONTACT_FROM_EMAIL.");
-    return { ok: false, error: "server" };
-  }
-
   const volume = INVOICE_VOLUME_LABELS[data.invoiceVolume];
   const program = data.program === "Jiný" ? `Jiný: ${data.programOther}` : data.program;
-  const subject = toSingleLine(`Poptávka: ${data.company} (${volume} faktur měsíčně)`).slice(0, 200);
 
   const rows: [string, string][] = [
     ["Jméno", data.name],
@@ -72,6 +67,34 @@ export async function sendContact(raw: unknown): Promise<ContactResult> {
     ["Zpráva", data.message || "bez zprávy"],
   ];
 
+  const [crm, mail] = await Promise.all([
+    sendLead({
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      message: rows
+        .filter(([label]) => label !== "Jméno" && label !== "E-mail" && label !== "Telefon")
+        .map(([label, value]) => `${label}: ${value}`)
+        .join("\n"),
+    }),
+    sendEmail(data.email, toSingleLine(`Poptávka: ${data.company} (${volume} faktur měsíčně)`).slice(0, 200), rows),
+  ]);
+
+  if (!crm.ok && crm.code === "NOT_CONFIGURED") console.error("[contact] Chybí ZAKAZIQ_LEAD_KEY, poptávka jde jen e-mailem.");
+  if (!crm.ok && !mail) return { ok: false, error: "server" };
+  return { ok: true };
+}
+
+/** Notifikace zadavateli přes Resend. Vrací, jestli se e-mail odeslal. */
+async function sendEmail(replyTo: string, subject: string, rows: [string, string][]): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.CONTACT_TO_EMAIL;
+  const from = process.env.CONTACT_FROM_EMAIL;
+  if (!apiKey || !to || !from) {
+    console.error("[contact] Chybí RESEND_API_KEY, CONTACT_TO_EMAIL nebo CONTACT_FROM_EMAIL.");
+    return false;
+  }
+
   const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
   const html = `<table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">${rows
     .map(
@@ -82,22 +105,14 @@ export async function sendContact(raw: unknown): Promise<ContactResult> {
 
   try {
     const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from,
-      to,
-      replyTo: data.email,
-      subject,
-      text,
-      html,
-    });
+    const { error } = await resend.emails.send({ from, to, replyTo, subject, text, html });
     if (error) {
       console.error("[contact] Resend vrátil chybu:", error.name);
-      return { ok: false, error: "server" };
+      return false;
     }
+    return true;
   } catch (error) {
     console.error("[contact] Odeslání selhalo:", error instanceof Error ? error.name : "unknown");
-    return { ok: false, error: "server" };
+    return false;
   }
-
-  return { ok: true };
 }

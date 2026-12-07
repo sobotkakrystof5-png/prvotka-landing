@@ -20,8 +20,17 @@ describe("cena minuty účetní", () => {
 });
 
 describe("návratnost", () => {
-  it("1 000 faktur: 13 539 Kč měsíčně, po správě 12 040 Kč, návratnost 2,9 měsíce", () => {
+  it("výchozích 500 faktur: 6 770 Kč měsíčně, po správě 5 271 Kč, návratnost 6,6 měsíce", () => {
     const result = computeSavings(DEFAULT_INPUT, PRICING);
+    expect(DEFAULT_INPUT.invoicesPerMonth).toBe(500);
+    expect(result.grossPerMonth).toBeCloseTo(6769.65, 1);
+    expect(result.netPerMonth).toBeCloseTo(5270.65, 1);
+    expect(result.paybackMonths).toBeCloseTo(6.64, 2);
+    expect(result.hoursSavedPerMonth).toBeCloseTo(16.67, 2);
+  });
+
+  it("1 000 faktur: 13 539 Kč měsíčně, po správě 12 040 Kč, návratnost 2,9 měsíce", () => {
+    const result = computeSavings({ ...DEFAULT_INPUT, invoicesPerMonth: 1000 }, PRICING);
     expect(result.grossPerMonth).toBeCloseTo(13539.3, 1);
     expect(result.netPerMonth).toBeCloseTo(12040.3, 1);
     expect(result.paybackMonths).toBeCloseTo(2.91, 2);

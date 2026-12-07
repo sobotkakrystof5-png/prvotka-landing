@@ -63,3 +63,11 @@ Rozhodnutí: HSTS `max-age=63072000; includeSubDomains`, bez `preload`.
 Důvod: Preload je téměř nevratný. Doplní se po měsíci bezchybného HTTPS provozu.
 Přijaté riziko: První návštěva přes http není chráněná, než prohlížeč HSTS uvidí.
 Revize: měsíc po spuštění.
+
+## 007 – Rezervace hovoru přes ZakazIQ, server-to-server
+Datum: 2026-12-07
+Rozhodnutí: Volné termíny a rezervaci 60minutového hovoru řídí ZakazIQ (CRM zadavatele). Web volá ZakazIQ jen ze Server Action (`src/lib/zakaziq.ts`) s klíčem `ZAKAZIQ_BOOKING_KEY`. Prohlížeč s ZakazIQ nekomunikuje, CSP se nemění. IP návštěvníka jde v hlavičce `x-visitor-ip`, ZakazIQ ji pro limit použije jen s platným klíčem. Termín ověřuje ZakazIQ pod stejným zámkem jako konzultace klientů. Na jeden e-mail smí být jen jedna budoucí rezervace.
+Důvod: Tajný klíč nesmí do prohlížeče. Rate limit na straně webu nefunguje (#005), ZakazIQ ho má v databázi.
+Zvažované alternativy: widget ZakazIQ v iframe (výjimka ve `frame-src` a `script-src`), volání z prohlížeče s veřejným klíčem (únik klíče = blokování kalendáře).
+Přijaté riziko: Útočník s mnoha e-maily a IP může obsadit volné hodiny falešnými rezervacemi. Dopad: prázdné termíny v kalendáři, zadavatel je ručně smaže. Potvrzení odchází na zadaný e-mail, pevný text bez odkazů od návštěvníka.
+Revize: po prvním měsíci provozu podle počtu falešných rezervací (případně ověření e-mailem nebo Turnstile).

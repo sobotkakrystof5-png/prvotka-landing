@@ -9,7 +9,7 @@ z.config({ jitless: true });
  * Každé textové pole má limit délky.
  */
 
-export const INVOICE_VOLUMES = ["do-200", "200-600", "600-1500", "1500+"] as const;
+export const INVOICE_VOLUMES = ["do-500", "500-1000", "1000-3000", "3000+"] as const;
 export const ACCOUNTING_PROGRAM_OPTIONS = ["POHODA", "Money S3", "ABRA", "Jiný"] as const;
 
 export type InvoiceVolume = (typeof INVOICE_VOLUMES)[number];
@@ -77,8 +77,8 @@ export type ContactResult =
 
 /** Popisky pro čipy „Faktur měsíčně“. */
 export const INVOICE_VOLUME_LABELS: Record<InvoiceVolume, string> = {
-  "do-200": "do 200",
-  "200-600": "200–600",
-  "600-1500": "600–1 500",
-  "1500+": "1 500+",
+  "do-500": "do 500",
+  "500-1000": "500–1 000",
+  "1000-3000": "1 000–3 000",
+  "3000+": "3 000+",
 };

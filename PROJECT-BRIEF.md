@@ -47,7 +47,7 @@ Pokud si nejsi jistý, jestli prvek nepůsobí šablonovitě, navrhni origináln
 - **Název produktu a značky:** Prvotka (rozhodnuto 2026-10-03). Všude používej jednu konstantu ze `src/config/site.ts` (`site.name`), aby šel název změnit na jednom místě.
 - **Doména:** `[DOMÉNA]`.
 - **Co produkt dělá:** Účetní kanceláři nebo firmě postavíme aplikaci přímo pro ni. Aplikace převede faktury v PDF, skenech nebo fotkách do ISDOC/ISDOCX, který firma naimportuje do svého účetního programu (například POHODA). Účetní je tak nemusí ručně přepisovat.
-- **Cílová skupina:** účetní firmy a kanceláře, hlavně s vyšším objemem faktur. Stránku budeme posílat konkrétním firmám osobně.
+- **Cílová skupina:** účetní firmy a kanceláře, které ručně přepisují 500 a více faktur měsíčně. Stránku budeme posílat konkrétním firmám osobně.
 - **Pozice:** startup, který mění práci účetních. Příběh (upřesněno 2026-10-03): při hledání zakázek jsme obvolali hodně účetních a skoro v každé kanceláři řešili to samé, hodiny přepisování faktur kvůli formátu. Proto vznikl tento startup. Bez počtu kanceláří a bez citací, dokud nejsou doložené. Tváří značky je CEO Kryštof Sobotka.
 - **Hodnota (2026-10-03):** neprodáváme software, prodáváme výsledek. Ke každé zakázce přistupujeme individuálně, každá aplikace je postavená pro jednu firmu, přístup do ní má jen ta firma a cíl je pokaždé stejný: ušetřit jí čas a peníze. Zakladatel má zkušenost s weby a aplikacemi na míru (Vizeon) a s automatizací firemních procesů (Alteno).
 - **Cíl stránky:** jediná akce – domluvit hovor (formulář v sekci Kontakt). Stránka prodává úsporu času a peněz, ne systém.

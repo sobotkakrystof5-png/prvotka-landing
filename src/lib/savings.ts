@@ -69,7 +69,7 @@ export const WORKDAY_HOURS = 8;
 export const DEFAULT_HORIZON_MONTHS = 36;
 
 export const DEFAULT_INPUT: SavingsInput = {
-  invoicesPerMonth: 1000,
+  invoicesPerMonth: 500,
   grossSalary: 42500,
   minutesSaved: 2,
 };

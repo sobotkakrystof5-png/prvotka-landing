@@ -214,8 +214,18 @@ Bezpečnostní stav žije v `.claude/security/` (`STATE.md`, `DECISIONS.md`, `CS
 | `RESEND_API_KEY` | server | tajné |
 | `CONTACT_TO_EMAIL` | server | e-mail pro poptávky `[PLACEHOLDER]` |
 | `CONTACT_FROM_EMAIL` | server | odesílatel z ověřené domény v Resend `[PLACEHOLDER]` |
+| `ZAKAZIQ_BOOKING_KEY` | server | tajné, klíč pro rezervace hovoru v ZakazIQ (tam `PRVOTKA_API_KEY`) |
+| `ZAKAZIQ_LEAD_KEY` | server | tajné, klíč pro poptávky z formuláře do ZakazIQ (tam `PRVOTKA_LEAD_WEBHOOK_SECRET`) |
+| `ZAKAZIQ_API_URL` | server | adresa ZakazIQ, výchozí `https://www.zakaziq.cz` |
 
 Vzor je v `.env.example`. Skutečné `.env*` soubory se necommitují.
+
+### Poptávky a konzultace → ZakazIQ
+
+- **Kontaktní formulář** (`src/app/actions/contact.ts`): poptávka jde souběžně do ZakazIQ `POST /api/public/prvotka-leads` (hlavička `x-prvotka-lead-signature`, klíč `ZAKAZIQ_LEAD_KEY`) a e-mailem přes Resend. V ZakazIQ padne do inboxu Poptávky (`/dashboard/poptavky`) jako nepotvrzená zakázka ke schválení, bez termínu. Chyba pro návštěvníka jen když selžou obě cesty. Bez opakování (endpoint nemá idempotenční klíč).
+- **Rezervace hovoru** (`src/app/actions/booking.ts`): `GET/POST /api/public/booking/prvotka` s `x-api-key` = `ZAKAZIQ_BOOKING_KEY`. Zakázka i událost v kalendáři vzniknou najednou, ZakazIQ založí Google Meet.
+- Klient ZakazIQ je jen v `src/lib/zakaziq.ts`, volá se jen ze serveru, CSP se nemění.
+- Test poptávky: s klíčem v `.env.local` odeslat formulář se zprávou „TEST ZakazIQ“, ověřit v ZakazIQ › Poptávky, pak smazat.
 
 ### Před každým nasazením
 

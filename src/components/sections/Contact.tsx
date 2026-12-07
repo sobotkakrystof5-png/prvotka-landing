@@ -7,7 +7,7 @@ import { ContactFormLoader } from "./ContactFormLoader";
 
 /**
  * (10) Kontakt. Vlevo kontaktní údaje a „Co můžete čekat“ jen z ověřených
- * faktů, vpravo formulář na listu (`sheet`), stejně jako ostatní karty. Na mobilu je formulář hned pod nadpisem.
+ * faktů, vpravo na listu (`sheet`) záložky Rezervovat hovor / Napsat zprávu. Na mobilu je formulář hned pod nadpisem.
  */
 export function Contact() {
   const { contact } = cs;
@@ -15,6 +15,7 @@ export function Contact() {
   const expect = [
     site.responseTime ? contact.expect.responseTime(site.responseTime) : null,
     site.introCallLength ? contact.expect.introCall(site.introCallLength) : null,
+    contact.expect.demo,
     contact.expect.honest,
   ].filter((item): item is string => item !== null);
 
@@ -28,6 +29,7 @@ export function Contact() {
           <SectionTitle id="kontakt" className="max-w-[16ch]">
             {contact.title}
           </SectionTitle>
+          <p className="mt-5 max-w-[46ch] text-[1.05rem] text-ink-muted">{contact.lead}</p>
         </div>
 
         <div className="rounded-sm border border-rule bg-sheet p-5 shadow-paper sm:p-8 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">

@@ -16,6 +16,7 @@
 ## Model hrozeb
 
 - [x] Kontaktní formulář → spam do schránky, zneužití odesílání e-mailů
+- [x] Rezervace hovoru → falešné rezervace blokují kalendář zadavatele, zneužití potvrzovacích e-mailů na cizí adresy
 - [ ] Nahrávání souborů → nemáme
 - [ ] Přihlášení a účty → nemáme
 - [ ] Platby → nemáme
@@ -68,6 +69,9 @@ poptávek nebo doména zneužitá k phishingu, pokud chybí SPF/DKIM/DMARC.
 - Captcha: ne (Turnstile jen při potřebě, přidává výjimky do CSP)
 - Výstup z formuláře v e-mailu escapovaný (`src/lib/escapeHtml.ts`), předmět bez konců řádků ✅
 - Tajemství: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` jen v proměnných prostředí serveru, žádné `NEXT_PUBLIC_` ✅
+- Rezervace hovoru (2026-12-07): Server Action `src/app/actions/booking.ts`, Zod `src/lib/bookingSchema.ts`, honeypot + 3 s. Volání ZakazIQ jen ze serveru (`src/lib/zakaziq.ts`, timeout 8 s), klíč `ZAKAZIQ_BOOKING_KEY` jen na serveru, CSP beze změny. Termín ověřuje ZakazIQ znovu pod zámkem, limit na IP návštěvníka (hlavička `x-visitor-ip`) a jedna budoucí rezervace na e-mail drží ZakazIQ. DECISIONS.md #007 ✅
+- Poptávky z formuláře do ZakazIQ (2026-12-07): `sendLead` v `src/lib/zakaziq.ts`, jen ze serveru, timeout 8 s, vlastní klíč `ZAKAZIQ_LEAD_KEY` oddělený od klíče rezervací (v ZakazIQ `PRVOTKA_LEAD_WEBHOOK_SECRET`), žádné `NEXT_PUBLIC_`. Posílá se až po Zod validaci, honeypotu a 3 s. CSP beze změny. Limit ZakazIQ (10/min) se počítá na výstupní IP Vercelu, ne na návštěvníka ⚠️ (záloha je e-mail)
+- Potvrzení rezervace jde na e-mail zadaný návštěvníkem (pevný text, jen jméno a termín, vstupy escapované). Riziko zneužití k rozesílce omezuje limit v ZakazIQ ⚠️
 - Logy bez osobních údajů (jen typ chyby) ✅
 - JSON-LD: data jen ze `site.ts`/`cs.ts`, `<` escapované, skript s nonce ✅
 - Audit závislostí: `npm audit --omit=dev` 0 nálezů (2026-10-02)

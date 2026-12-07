@@ -86,7 +86,7 @@ export function CalculatorWidget() {
               field="invoicesPerMonth"
               size="lg"
               stops={INVOICE_STOPS}
-              marks={[1000, 3000]}
+              marks={[500, 1000, 3000]}
               value={input.invoicesPerMonth}
               onChange={set("invoicesPerMonth")}
             />

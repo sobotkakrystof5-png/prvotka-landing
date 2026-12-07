@@ -63,7 +63,7 @@ export const site: SiteConfig = {
   videoSrc: null, // [VIDEO ZATÍM NENATOČENO]
   accountingPrograms: ["POHODA", "Money S3", "ABRA", "HELIOS", "PREMIER system"],
   responseTime: null, // [DOBA ODPOVĚDI]
-  introCallLength: null, // [DÉLKA ÚVODNÍHO HOVORU]
+  introCallLength: "60 minut", // pokyn zadavatele 2026-12-07: rezervace 60minutového hovoru
   profiles: [], // [PROFILY – LinkedIn, Facebook doplní zadavatel]
 };
 

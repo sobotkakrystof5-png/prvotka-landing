@@ -7,7 +7,7 @@ const valid = {
   company: "Ukázková kancelář",
   email: "jana@example.com",
   phone: "777 123 456",
-  invoiceVolume: "200-600",
+  invoiceVolume: "500-1000",
   program: "POHODA",
   programOther: "",
   message: "",

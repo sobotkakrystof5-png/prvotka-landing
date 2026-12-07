@@ -21,11 +21,11 @@ const placeholder = (
 );
 
 /**
- * Formulář (React Hook Form + Zod, zhruba 100 kB) se stáhne až ve chvíli,
+ * Záložky Rezervace / Zpráva (React Hook Form + Zod, zhruba 100 kB) se stáhnou až ve chvíli,
  * kdy se sekce Kontakt blíží k oknu prohlížeče, ne při prvním načtení stránky.
  * Zástupný blok má stejnou výšku jako formulář, takže záměna neposune obsah.
  */
-const ContactForm = dynamic(() => import("./ContactForm").then((module) => module.ContactForm), {
+const ContactPanel = dynamic(() => import("./ContactPanel").then((module) => module.ContactPanel), {
   ssr: false,
   loading: () => placeholder,
 });
@@ -53,5 +53,5 @@ export function ContactFormLoader() {
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={anchor}>{near ? <ContactForm /> : placeholder}</div>;
+  return <div ref={anchor}>{near ? <ContactPanel /> : placeholder}</div>;
 }

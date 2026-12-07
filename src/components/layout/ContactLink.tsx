@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { CONTACT_FIRST_FIELD_ID, isModifiedClick, scrollToSection } from "@/lib/navigate";
+import { CONTACT_FOCUS_ID, isModifiedClick, scrollToSection } from "@/lib/navigate";
 import { cn } from "@/lib/utils";
 
 /**
@@ -35,7 +35,7 @@ export function ContactLink({
           onNavigate();
           return;
         }
-        if (scrollToSection("kontakt", CONTACT_FIRST_FIELD_ID)) event.preventDefault();
+        if (scrollToSection("kontakt", CONTACT_FOCUS_ID)) event.preventDefault();
       }}
     >
       {children}
