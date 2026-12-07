@@ -115,7 +115,7 @@ Aby to další session „neopravovala“ jako chybu.
 ### 2026-12-07 – Poptávky z formuláře do ZakazIQ
 - **Co:** Kontaktní formulář posílá poptávku souběžně do ZakazIQ (`POST /api/public/prvotka-leads`, nová funkce `sendLead` v `src/lib/zakaziq.ts`) a e-mailem přes Resend. V ZakazIQ vznikne nepotvrzená zakázka v inboxu Poptávky (typ „Poptávka z webu“, v popisu firma, faktur měsíčně, program, zpráva). Nová env `ZAKAZIQ_LEAD_KEY`. Rezervace hovoru už do kalendáře ZakazIQ chodily, beze změny. 5 nových testů.
 - **Proč:** Pokyn zadavatele: každá poptávka do ZakazIQ ke schválení, konzultace rovnou do kalendáře.
-- **Dopad:** Návštěvník dostane chybu, jen když selže ZakazIQ i e-mail. Bez klíče jde poptávka jen e-mailem (chyba v logu). Bez opakování, ať nevznikají duplicity. CSP beze změny. Ověřeno: typy, lint, 47 testů. Živý test proti ZakazIQ neproveden (chybí klíč), necommitnuto, nenasazeno.
+- **Dopad:** Návštěvník dostane chybu, jen když selže ZakazIQ i e-mail. Bez klíče jde poptávka jen e-mailem (chyba v logu). Bez opakování, ať nevznikají duplicity. CSP beze změny. Ověřeno: typy, lint, 47 testů. Živý test proti ZakazIQ neproveden (chybí klíč). Commit `1bef357` na `main` (spolu s rezervacemi, cílovkou 500+ a dalšími změnami z 2026-12-07), build prošel, `npm audit` jen moderate (next 16.4.2, fast-uri, zod). Složky `.agents/` a `prvotka.cz-audit/` necommitnuté, repo je veřejné.
 - **Soubory:** `src/lib/zakaziq.ts`, `src/app/actions/contact.ts`, `src/app/actions/contact.test.ts`, `.env.example`, `AGENTS.md`, `.claude/security/STATE.md`, `memory/memory.md`
 
 ### 2026-12-07 – Cílovka 500+ faktur měsíčně
