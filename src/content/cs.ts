@@ -18,7 +18,7 @@ const mainProgram = site.accountingPrograms[0] ?? "[ÚČETNÍ PROGRAM]";
 /** Věta o týmu jen při `site.hasTeam === true`, jinak se nevykreslí. */
 const teamLine = site.hasTeam ? "Pod vedením zkušených programátorů." : null;
 
-const priceLine = `${new Intl.NumberFormat("cs-CZ").format(site.price)} Kč jednorázově (nejsem plátce DPH)`;
+const priceLine = `od ${new Intl.NumberFormat("cs-CZ").format(site.price)} Kč jednorázově (nejsem plátce DPH)`;
 const feeLine =
   site.monthlyFee === null
     ? "správa [VÝŠE SPRÁVY] Kč měsíčně"
@@ -623,81 +623,93 @@ const raw = {
   },
 
   calculator: {
-    title: "Spočítejte si, kolik vás přepisování stojí",
-    lead: "Zadejte, kolik faktur měsíčně zpracujete. Zbytek jsme předvyplnili, klidně ho přepište podle sebe. Počítá se jen ve vašem prohlížeči, nic se neodesílá.",
-    assumptions: "Vaše předpoklady",
+    title: "Kolik vás stojí jedna přepsaná faktura",
+    lead: "Zadejte, kolik faktur měsíčně zpracujete a kolik platíte účetní. Spočítám vám, kolik stojí minuta její práce, kolik z toho padne na přepisování a za jak dlouho se vám Prvotka vrátí. Počítá se jen ve vašem prohlížeči, nic se neodesílá.",
     inputs: {
       invoicesPerMonth: { label: "Kolik faktur měsíčně zpracujete?", unit: "faktur" },
-      manualMinutes: { label: "Minut na ruční přepis jedné faktury", unit: "min" },
-      hourlyCost: { label: "Hodinový náklad práce", unit: "Kč/h" },
-      checkMinutes: { label: "Minut na kontrolu s aplikací", unit: "min", badge: "odhad, ověřujeme měřením" },
+      grossSalary: { label: "Hrubá mzda účetní", unit: "Kč" },
+      minutesSaved: { label: "Ušetřené minuty na jedné faktuře", unit: "min", badge: "opatrný odhad" },
+    },
+    presetsLabel: "Rychlá volba počtu faktur",
+    assumptions: "Vaše čísla",
+    derivation: {
+      title: "Jak počítám",
+      salary: "Hrubá mzda",
+      employer: "Náklad s odvody",
+      hourly: "Hodina práce",
+      minute: "Minuta práce",
+      perInvoice: "Ušetříte na faktuře",
+      // Čtečka obrazovky: operace slovy.
+      times: "krát",
+      divided: "děleno",
+    },
+    problem: {
+      label: "Přepisování faktur vás dnes stojí",
+      perYear: "ročně",
+      // Skloňování: 1 den, 2–4 dny, desetinné číslo „dne“, jinak „dní“.
+      detail: (hours: string, days: string, dayCount: number, fte: string) => {
+        const word = !Number.isInteger(dayCount)
+          ? "pracovního dne"
+          : dayCount === 1
+            ? "pracovní den"
+            : dayCount >= 2 && dayCount <= 4
+              ? "pracovní dny"
+              : "pracovních dní";
+        return `${hours} hodin ročně, tedy ${days} ${word}. Na přepisování padne ${fte} úvazku jedné účetní.`;
+      },
     },
     ledger: {
-      title: "Výkaz pro vaši kancelář",
-      columns: { item: "Položka", hours: "Hodin měsíčně", monthly: "Kč měsíčně", yearly: "Kč ročně" },
-      manual: "Ruční přepis dnes",
-      check: "Kontrola s aplikací",
-      saved: "Ušetříte",
-      // Skloňování podle počtu: 1 den, 2–4 dny, desetinné číslo „dne“, jinak „dní“.
-      workDays: (value: string, count: number) => {
-        const word =
-          !Number.isInteger(count)
-            ? "pracovního dne"
-            : count === 1
-              ? "pracovní den"
-              : count >= 2 && count <= 4
-                ? "pracovní dny"
-                : "pracovních dní";
-        return `To je zhruba ${value} ${word} ročně, kdy už nikdo nepřepisuje faktury.`;
-      },
-      workDaysNote: "Počítáme s osmihodinovou směnou.",
+      title: "Každý měsíc",
+      saved: "Ušetřená práce",
+      fee: "Správa Prvotky",
+      net: "Zůstane vám",
     },
-    outputs: {
-      hours: "Ušetřené hodiny měsíčně",
-      monthly: "Úspora měsíčně",
-      yearly: "Úspora ročně",
-      payback: "Návratnost včetně správy",
-      paybackUnit: "měsíců",
-      paybackNone: "Úspora nepokryje měsíční správu.",
-      paybackUnknown: "[VÝŠE SPRÁVY]",
-      estimate: "odhad",
+    price: {
+      label: "Cena",
+      prefix: "od",
+      note: "jednorázově, nejsem plátce DPH",
+    },
+    payback: {
+      label: "Vrátí se za",
+      note: "pak už jen šetříte",
+      none: "nevrátí se",
+      noneNote: (invoices: string) => `Úspora nepokryje ani správu. Tu pokryje zhruba od ${invoices} faktur měsíčně.`,
+      // Desetinné číslo „měsíce“, 1 měsíc, 2–4 měsíce, jinak „měsíců“.
+      months: (value: string, count: number) =>
+        `${value}\u00a0${!Number.isInteger(count) ? "měsíce" : count === 1 ? "měsíc" : count >= 2 && count <= 4 ? "měsíce" : "měsíců"}`,
+      days: (count: number) =>
+        `${count}\u00a0${count === 1 ? "den" : count >= 2 && count <= 4 ? "dny" : "dní"}`,
+    },
+    horizon: {
+      label: (months: number) => `Za ${months / 12} roky vám zůstane`,
+      note: "po odečtení ceny i správy",
     },
     chart: {
-      title: (months: number) => `Kolik vás faktury stojí za ${months} měsíců`,
-      titleWithPrice: (months: number) => `Kolik vás faktury stojí za ${months} měsíců, včetně ceny a správy`,
-      manual: "Ruční přepis dnes",
-      withApp: "Kontrola s aplikací",
-      withAppPrice: "S aplikací, včetně ceny a správy",
-      perDocument: "Poplatek za doklad a kontrola",
-      saved: "Ušetříte",
-      difference: "Rozdíl",
-      gap: "ušetříte",
-      payback: "návratnost",
+      title: "Kdy se vám Prvotka vrátí",
+      after: (months: number) => (months === 0 ? "Den nasazení" : `Po ${months} ${months === 1 ? "měsíci" : "měsících"}`),
+      balance: "Čistý výsledek",
+      paid: "vráceno",
+      start: "cena",
+      legendInvest: "Splácíte cenu",
+      legendProfit: "Čistý zisk",
       axisMonths: "měsíce",
       axisUnit: "Kč",
-      // 1 → „Po 1 měsíci“, jinak „Po N měsících“
-      after: (months: number) => `Po ${months} ${months === 1 ? "měsíci" : "měsících"}`,
       hint: "Posuňte se v grafu myší, prstem nebo šipkami.",
       sliderLabel: "Měsíc v grafu",
-      valueText: (months: number, manual: string, withApp: string, saved: string) =>
-        `Po ${months} ${months === 1 ? "měsíci" : "měsících"}: ruční přepis ${manual}, s aplikací ${withApp}, rozdíl ${saved}.`,
-      description: (months: number, manual: string, withApp: string, saved: string) =>
-        `Graf nákladů na zpracování faktur za ${months} měsíců. Ruční přepis vás podle zadaných hodnot stojí ${manual}, kontrola s aplikací ${withApp}. Rozdíl ${saved} je úspora a s každým měsícem roste.`,
+      valueText: (months: number, balance: string) =>
+        `${months === 0 ? "Den nasazení" : `Po ${months} ${months === 1 ? "měsíci" : "měsících"}`}: čistý výsledek ${balance}.`,
+      description: (months: number, price: string, net: string, end: string) =>
+        `Graf čistého výsledku za ${months} měsíců. Začíná na minus ${price}, každý měsíc přibude ${net} a na konci je výsledek ${end}.`,
     },
-    perDocument: {
-      toggle: "Porovnat s poplatkem za doklad",
-      feeLabel: "Cena za doklad",
-      result: (invoices: string, months: number) =>
-        `Při horizontu ${months} měsíců vychází aplikace levněji od ${invoices} faktur měsíčně.`,
-    },
-    cta: "Chcete čísla projít se mnou?",
+    cta: "Chcete čísla projít na svých fakturách?",
     next: {
       question: "Jak k té úspoře přijdete?",
       link: "Ukážu vám to na jedné faktuře",
     },
     footnotes: [
-      "Předvyplněné hodnoty vycházejí z nabídky, kterou jsme připravili pro účetní kancelář: 3 až 7 minut na ruční přepis faktury a 300 až 400 Kč za hodinu práce. Čas na kontrolu s aplikací je náš odhad, dokud ho nezměříme.",
-      "Od ušetřeného času odečítáme čas, který strávíte kontrolou výstupu. Jde o modelový výpočet, ne o garanci.",
+      "Náklad zaměstnavatele je hrubá mzda plus odvody 33,8 % (sociální 24,8 %, zdravotní 9 %). Produktivních hodin má účetní v měsíci zhruba 140, zbytek padne na dovolenou, porady a telefony.",
+      "Ruční přepis faktury trvá podle nabídky, kterou jsem připravil pro účetní kancelář, 3 až 7 minut. Se 2 ušetřenými minutami počítám záměrně opatrně, protože výstup z Prvotky pořád kontrolujete. Skutečný čas změříme na vašich fakturách.",
+      `Počítám se základní cenou ${new Intl.NumberFormat("cs-CZ").format(site.price)} Kč a správou ${new Intl.NumberFormat("cs-CZ").format(site.monthlyFee ?? 0)} Kč měsíčně. Nejsem plátce DPH, DPH se nepřičítá. Jde o modelový výpočet, ne o garanci.`,
     ],
   },
 
@@ -761,7 +773,7 @@ const raw = {
       {
         q: "Kolik to stojí?",
         a: site.showPrice
-          ? `${priceLine} a ${feeLine}. Žádný poplatek za doklad.`
+          ? `Cena začíná na ${new Intl.NumberFormat("cs-CZ").format(site.price)} Kč jednorázově, k tomu ${feeLine}. Nejsem plátce DPH, DPH se nepřičítá. Žádný poplatek za doklad. Přesnou cenu uvidíte v nabídce po prvním hovoru.`
           : "Cenu řeknu na rovinu v prvním hovoru.",
         published: true,
       },

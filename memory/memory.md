@@ -14,6 +14,8 @@ Co se skutečně stalo, jaký je stav a proč. Pravidla formátu jsou v `pravidl
 
 Znovu se otevírají jen na výslovný pokyn zadavatele.
 
+- **2026-12-07** – Cena je na webu: „od 35 000 Kč jednorázově (nejsem plátce DPH)“ a správa 1 499 Kč měsíčně (`showPrice: true`, `monthlyFee: 1499`). Nahrazuje rozhodnutí 2026-10-03 „kalkulačka bez ceny“.
+- **2026-12-07** – Kalkulačka je kalkulačka návratnosti: hrubá mzda × 1,338 (odvody) ÷ 140 produktivních h ÷ 60 = cena minuty × ušetřené minuty = Kč na faktuře. Výchozí 1 000 faktur, 42 500 Kč hrubého, 2 ušetřené minuty (opatrný odhad). Cílovka jsou kanceláře s 1 000+ fakturami. Čísla dodal zadavatel. Nahrazuje model „ruční přepis − kontrola“.
 - **2026-12-07** – Na webu se nikde nezmiňuje Alteno, ani v příběhu zakladatele. Příběh začíná „Při hledání zakázek jsem volal hodně účetním kancelářím…“.
 - **2026-12-07** – Na webu nejsou značky za produktem (Alteno, Vizeon, ZakazIQ): žádný pás log ani sloupec značek v patičce. Nahrazuje brief 6.10 a 6.11. Jedinou výjimkou je kredit „Vyrobil VIZEON“ s odkazem na vizeon.cz ve spodním řádku patičky (pokyn zadavatele 2026-12-07).
 - **2026-10-05** – Hlavní adresa webu je `https://prvotka.cz` bez www (canonical, sitemapa, JSON-LD), `www` přesměrovává na ni.
@@ -24,7 +26,7 @@ Znovu se otevírají jen na výslovný pokyn zadavatele.
 - **2026-10-03** – Nové pořadí sekcí na pokyn zadavatele: Úvod → Proč to řešit → Kalkulačka → Jak to funguje → Co vám to přinese → Na míru → (Případová studie) → Kdo za tím stojí → FAQ → Kontakt. Navbar: Úspora, Jak to funguje, Na míru, O nás, Časté dotazy, Kontakt. Nahrazuje pořadí z 2026-10-02.
 - **2026-10-03** – „17 h“ a „3–7 minut“ nejsou na stránce jako tvrzení (nejsou změřené). Hodiny a koruny ukazuje jen kalkulačka z čísel, která si návštěvník zadá. Sekce Proč to řešit je bez čísel.
 - **2026-10-03** – Příběh: při rozjezdu Alteno jsme obvolali hodně účetních a skoro všude řešili to samé, proto vznikl startup. Hodnota: prodáváme výsledek (úsporu času a peněz), ne software. Každá aplikace individuálně pro jednu firmu, přístup jen pro ni.
-- **2026-10-03** – Kalkulačka zůstává bez ceny (`showPrice: false`), výstup jako výkaz dnes / s aplikací / rozdíl + pracovní dny.
+- ~~**2026-10-03** – Kalkulačka zůstává bez ceny.~~ Nahrazeno 2026-12-07.
 - **2026-10-03** – Úvod (hero) zůstává beze změny. Okno aplikace ve stylu Docker Desktop je ve druhé sekci, ne v heru.
 - **2026-10-02** – Cena 35 000 Kč jednorázově, OSVČ, neplátce DPH. Varianta 29 990 Kč zamítnuta.
 - **2026-10-02** – Pozice startupu, CEO Kryštof Sobotka, video 2 minuty.
@@ -77,11 +79,10 @@ Aby to další session „neopravovala“ jako chybu.
 - **Slib o ochraně dat chybí.** Dokud není rozhodnut způsob vytěžování.
 - **HSTS bez `preload`.** Doplní se po měsíci bezchybného provozu (`.claude/security/DECISIONS.md` #006).
 - **Z repozitáře taste-skill je jen `design-taste-frontend`.** Zbylých 12 variant (gpt-taste, soft, minimalist, brutalist, redesign, imagegen …) se neinstalovalo, protože by se překrývaly. Rozpory skillu se zadáním se neopravují v `SKILL.md`, jsou vypsané v `AGENTS.md`, část 10.
-- **Výchozí výsledek kalkulačky (cca 4 670 Kč/měsíc) je nižší než „5 000–7 000 Kč“ z TEPO.** Kalkulačka odečítá čas na kontrolu, tabulka TEPO ne. Neopravovat. Od 2026-10-03 poznámka pod čarou rozsah z TEPO nezmiňuje, jen vysvětluje odečet kontroly.
 - **Sekce Proč to řešit nemá žádné číslo** (2026-10-03). Žádné „17 h“, „3–7 min“ ani velké číslo vedle seznamu. Nevracet.
 - **Ukázky v Proč to řešit nepoužívají razítko** (`Stamp`). Razítka má stránka max 3, překlep a „součet nesedí“ jsou ve `warn` barvách.
 - **Čísla a obrysy souborů v pozadí jsou na mobilu vypnuté** (jako dřív, brief to dovoluje). Na úzkém displeji by se pletly do textu.
-- **Při `showPrice: false` graf kalkulačky bez investice a návratnosti, bez srovnání s poplatkem za doklad.** Jinak by prozradil cenu. Čára „s aplikací“ je pak jen čas na kontrolu.
+- **Kalkulačka nemá srovnání s poplatkem za doklad** (2026-12-07). Rozptylovalo od hlavní otázky „kdy se mi to vrátí“. Při `showPrice: false` se výkaz, cena, návratnost i graf nevykreslí, zůstane jen „kolik vás to stojí dnes“.
 - **Čáry grafu kalkulačky jsou rovné, ne „načrtnuté“** (2026-10-03). Výpočet je přesný a vlnka působila jako šum v datech. Nevracet bez pokynu.
 - **Odkaz na video v heru se nevykresluje, dokud `videoSrc` je `null`.** Nesliboval by obsah, který neexistuje.
 - **Rate limit formuláře na IP není v kódu.** Limit v paměti na Vercelu nefunguje (DECISIONS.md #005). Řeší se ve Fázi 6 na náhledovém nasazení. Do té doby honeypot + minimální doba 3 s.
@@ -97,6 +98,11 @@ Aby to další session „neopravovala“ jako chybu.
 - **IČO v ukázkách záměrně nemají platný kontrolní součet a účty mají kód banky 0000.** Nemůžou kolidovat se skutečnou firmou.
 
 ## Changelog
+
+### 2026-12-07 – Kalkulačka návratnosti s cenou od 35 000 Kč a správou 1 499 Kč
+- **Co:** Kalkulačka přestavěná. Vstupy: počet faktur (300–10 000, nelineární posuvník + rychlá volba 500 / 1 000 / 3 000 / 10 000), hrubá mzda účetní, ušetřené minuty na faktuře. Pod vstupy „Jak počítám“ jako páska kalkulačky (×1,338 → ÷140 → ÷60 → ×2 min = 13,54 Kč na faktuře). Vpravo: kolik přepisování stojí ročně + hodiny, pracovní dny a podíl úvazku; měsíční výkaz ušetřená práce − správa = zůstane; cena „od 35 000 Kč“, návratnost (pod měsíc ve dnech), výsledek za 3 roky; graf čistého výsledku za 36 měsíců (pod nulou „splácíte cenu“, nad nulou „čistý zisk“, bod „vráceno“, ovládání myší, dotykem, klávesnicí). Když úspora nepokryje správu, kalkulačka to řekne. Nový `BalanceChart.tsx`, `SavingsChart.tsx` smazán, `savings.ts` a testy přepsané. Cena „od“ i ve FAQ, v řádku Cena v Co vám to přinese, v JSON-LD (`minPrice`, bez DPH) a v `/llms.txt`.
+- **Proč:** Pokyn zadavatele: cena od 35 000 Kč, správa 1 499 Kč, kalkulačka s jeho výpočtem ceny minuty účetní, aby majitel kanceláře viděl závažnost problému a návratnost; modernější a s vyšším vkusem.
+- **Dopad:** Mzda 42 500 Kč, odvody 33,8 %, 140 produktivních hodin a 2 minuty jsou předpoklady zadavatele, uvedené v poznámkách pod čarou jako modelový výpočet. Návratnost počítá se základní cenou, při vyšší ceně je delší. Obchodní podmínky beze změny (cena a správa „podle nabídky“). CSP beze změny. Ověřeno: typy, lint, 32 testů, build, `next start` v Chromiu 360/768/1024/1280/1440 px i s omezenými animacemi, bez vodorovného scrollu a chyb v konzoli, ovládání grafu klávesnicí. WebKit neověřen.
 
 ### 2026-12-07 – Commit, push a nasazení změn z 2026-12-07
 - **Co:** Všechny změny z 2026-12-07 (bez značek za produktem a zmínek o Alteno, ilustrovaný avatar CEO, sekce Co vám to přinese a Na míru, kredit VIZEON, LedgerIcon, bez placeholderu videa) commitnuté, rebasnuté na upgrade Next.js 16.4.2 (`35685bd`, `d890bd5`) a pushnuté na `main`. Push spouští produkční nasazení na Vercelu. Před pushem prošly lint, typy, 41 testů a build, diff bez nových skriptů, změn CSP a `dangerouslySetInnerHTML`.

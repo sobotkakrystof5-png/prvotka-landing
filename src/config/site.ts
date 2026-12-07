@@ -26,7 +26,7 @@ export interface SiteConfig {
   ico: string;
   /** Blok s cenou. Vždy s „nejsem plátce DPH“, nikdy „včetně DPH“. */
   showPrice: boolean;
-  /** Jednorázová cena v Kč (zadavatel je neplátce DPH). */
+  /** Jednorázová cena v Kč, na webu jako „od“ (zadavatel je neplátce DPH). */
   price: number;
   /** Měsíční správa v Kč. `null` = [VÝŠE SPRÁVY]. */
   monthlyFee: number | null;
@@ -54,9 +54,9 @@ export const site: SiteConfig = {
   email: "krystof@prvotka.cz",
   phone: "+420 604 837 333",
   ico: "29977231",
-  showPrice: false,
+  showPrice: true,
   price: 35000,
-  monthlyFee: null, // [VÝŠE SPRÁVY]
+  monthlyFee: 1499,
   dataStaysOnPremise: null, // [ROZHODNOUT: lokálně, nebo cloudové AI API]
   hasTeam: null, // [OVĚŘIT]
   caseStudy: null, // [TEPO – AŽ PO SOUHLASU]

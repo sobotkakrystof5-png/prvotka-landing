@@ -44,7 +44,15 @@ export function buildJsonLd() {
             "@type": "Offer",
             price: site.price,
             priceCurrency: "CZK",
-            description: "Jednorázová cena, poskytovatel není plátce DPH.",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: site.price,
+              priceCurrency: "CZK",
+              valueAddedTaxIncluded: false,
+            },
+            description: `Cena od ${site.price} Kč jednorázově${
+              site.monthlyFee === null ? "" : ` a správa ${site.monthlyFee} Kč měsíčně`
+            }. Poskytovatel není plátce DPH.`,
           },
         }
       : {}),

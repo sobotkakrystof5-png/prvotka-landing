@@ -1,140 +1,72 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_INPUT,
-  clampInput,
   INVOICE_STOPS,
+  clampInput,
   computeSavings,
-  checkHoursPerMonth,
   nearestStopIndex,
-  manualHoursPerMonth,
 } from "./savings";
 
-describe("manualHoursPerMonth a checkHoursPerMonth", () => {
-  it("200 faktur × 5 min ručně = 16,7 h, × 1 min kontroly = 3,3 h", () => {
-    expect(manualHoursPerMonth(200, 5)).toBeCloseTo(16.667, 3);
-    expect(checkHoursPerMonth(200, 1)).toBeCloseTo(3.333, 3);
+const PRICING = { price: 35000, monthlyFee: 1499 };
+
+describe("cena minuty účetní", () => {
+  it("42 500 Kč hrubého → 56 865 Kč náklad → 406 Kč/h → 6,77 Kč/min → 13,54 Kč za 2 minuty", () => {
+    const result = computeSavings(DEFAULT_INPUT, PRICING);
+    expect(result.employerCost).toBeCloseTo(56865, 0);
+    expect(result.hourlyCost).toBeCloseTo(406.18, 2);
+    expect(result.minuteCost).toBeCloseTo(6.77, 2);
+    expect(result.savingPerInvoice).toBeCloseTo(13.54, 2);
   });
 });
 
-describe("výkaz kalkulačky (dnes / s aplikací / rozdíl)", () => {
-  it("rozdíl nákladu dnes a s aplikací je přesně měsíční úspora", () => {
-    const result = computeSavings(DEFAULT_INPUT);
-    expect(result.manualHoursPerMonth).toBeCloseTo(16.667, 3);
-    expect(result.checkHoursPerMonth).toBeCloseTo(3.333, 3);
-    expect(result.manualCostPerMonth).toBeCloseTo(5833.333, 3);
-    expect(result.checkCostPerMonth).toBeCloseTo(1166.667, 3);
-    expect(result.manualCostPerMonth - result.checkCostPerMonth).toBeCloseTo(result.savingsPerMonth, 10);
+describe("návratnost", () => {
+  it("1 000 faktur: 13 539 Kč měsíčně, po správě 12 040 Kč, návratnost 2,9 měsíce", () => {
+    const result = computeSavings(DEFAULT_INPUT, PRICING);
+    expect(result.grossPerMonth).toBeCloseTo(13539.3, 1);
+    expect(result.netPerMonth).toBeCloseTo(12040.3, 1);
+    expect(result.paybackMonths).toBeCloseTo(2.91, 2);
+    expect(result.hoursSavedPerMonth).toBeCloseTo(33.33, 2);
   });
 
-  it("ušetřené hodiny za rok převede na osmihodinové pracovní dny", () => {
-    // 13,33 h × 12 / 8 = 20 dní
-    expect(computeSavings(DEFAULT_INPUT).workDaysSavedPerYear).toBeCloseTo(20, 10);
+  it("když úspora nepokryje správu, návratnost není", () => {
+    const result = computeSavings({ invoicesPerMonth: 300, grossSalary: 30000, minutesSaved: 1 }, PRICING);
+    expect(result.netPerMonth).toBeLessThan(0);
+    expect(result.paybackMonths).toBeNull();
   });
 
-  it("pracovní dny nejsou záporné, když kontrola trvá déle než přepis", () => {
-    expect(computeSavings({ ...DEFAULT_INPUT, manualMinutes: 3, checkMinutes: 3 }).workDaysSavedPerYear).toBe(0);
+  it("graf začíná na −ceně a protne nulu v bodě návratnosti", () => {
+    const result = computeSavings(DEFAULT_INPUT, PRICING);
+    expect(result.series[0].balance).toBe(-35000);
+    expect(result.series).toHaveLength(37);
+    const payback = result.paybackMonths!;
+    expect(-35000 + result.netPerMonth * payback).toBeCloseTo(0, 6);
+    expect(result.netOverHorizon).toBeCloseTo(result.series[36].balance, 6);
+  });
+
+  it("správu pokryje už zhruba 111 faktur měsíčně", () => {
+    const result = computeSavings(DEFAULT_INPUT, PRICING);
+    expect(result.breakEvenInvoices).toBeCloseTo(110.7, 1);
   });
 });
 
-describe("computeSavings", () => {
-  it("výchozí hodnoty dají cca 4 670 Kč měsíčně (kontrola se odečítá)", () => {
-    const result = computeSavings(DEFAULT_INPUT);
-    // 200 × (5 − 1) min = 800 min = 13,33 h × 350 Kč
-    expect(result.minutesSavedPerInvoice).toBe(4);
-    expect(result.hoursSavedPerMonth).toBeCloseTo(13.333, 3);
-    expect(result.savingsPerMonth).toBeCloseTo(4666.667, 3);
-    expect(Math.round(result.savingsPerMonth / 10) * 10).toBe(4670);
-    expect(result.savingsPerYear).toBeCloseTo(56000, 6);
-  });
-
-  it("nezaokrouhluje v průběhu výpočtu", () => {
-    const result = computeSavings({ ...DEFAULT_INPUT, invoicesPerMonth: 7 });
-    expect(result.hoursSavedPerMonth).toBeCloseTo((7 * 4) / 60, 10);
-    expect(result.savingsPerMonth).toBeCloseTo(((7 * 4) / 60) * 350, 10);
-  });
-
-  it("úspora je nulová, ne záporná, když kontrola trvá stejně nebo déle než přepis", () => {
-    expect(computeSavings({ ...DEFAULT_INPUT, manualMinutes: 3, checkMinutes: 3 }).savingsPerMonth).toBe(0);
-    expect(computeSavings({ ...DEFAULT_INPUT, manualMinutes: 3, checkMinutes: 5 }).savingsPerMonth).toBe(0);
-  });
-
-  it("bez ceny nepočítá návratnost ani investici", () => {
-    const result = computeSavings(DEFAULT_INPUT);
-    expect(result.paybackMonths).toBeNull();
-    expect(result.breakEvenInvoicesPerMonth).toBeNull();
-    expect(result.series.every((point) => point.investment === null)).toBe(true);
-  });
-
-  it("návratnost se nespočítá, když správa není známá", () => {
-    const result = computeSavings(DEFAULT_INPUT, { price: 35000, monthlyFee: null });
-    expect(result.netSavingsPerMonth).toBeNull();
-    expect(result.paybackMonths).toBeNull();
-  });
-
-  it("návratnost počítá se správou", () => {
-    const result = computeSavings(DEFAULT_INPUT, { price: 35000, monthlyFee: 1000 });
-    expect(result.netSavingsPerMonth).toBeCloseTo(3666.667, 3);
-    expect(result.paybackMonths).toBeCloseTo(35000 / 3666.6667, 3);
-  });
-
-  it("návratnost se nezobrazí, když úspora nepokryje správu", () => {
-    const result = computeSavings({ ...DEFAULT_INPUT, invoicesPerMonth: 50 }, { price: 35000, monthlyFee: 5000 });
-    expect(result.paybackMonths).toBeNull();
-  });
-
-  it("řada má hodnotu pro každý měsíc horizontu včetně nultého", () => {
-    const result = computeSavings(DEFAULT_INPUT, { horizonMonths: 24, price: 35000, monthlyFee: 0 });
-    expect(result.series).toHaveLength(25);
-    expect(result.series[0]).toMatchObject({ month: 0, savings: 0, investment: 35000 });
-    // 200 × 4 min / 60 × 350 Kč × 24 měsíců = 112 000 Kč
-    expect(result.series[24].savings).toBeCloseTo(112000, 6);
-  });
-
-  it("srovnání s poplatkem za doklad: od kolika faktur vychází aplikace levněji", () => {
-    // (35 000 + 0 × 24) / (4 Kč × 24) ≈ 364,6 faktur měsíčně
-    const result = computeSavings(DEFAULT_INPUT, {
-      price: 35000,
-      monthlyFee: 0,
-      perDocumentFee: 4,
-      horizonMonths: 24,
+describe("vstupy", () => {
+  it("clampInput omezí hodnoty na rozsah", () => {
+    expect(clampInput({ invoicesPerMonth: 50, grossSalary: 1e6, minutesSaved: Number.NaN })).toEqual({
+      invoicesPerMonth: 300,
+      grossSalary: 80000,
+      minutesSaved: 1,
     });
-    expect(result.breakEvenInvoicesPerMonth).toBeCloseTo(364.583, 3);
-    expect(result.series[24].perDocumentCost).toBe(4 * 200 * 24);
   });
-});
 
-describe("řada pro graf nákladů (dnes / s aplikací)", () => {
-  it("rozdíl kumulativních nákladů je kumulativní úspora", () => {
-    const result = computeSavings(DEFAULT_INPUT, { horizonMonths: 24 });
-    // 5 833,33 Kč × 24 = 140 000 Kč, 1 166,67 Kč × 24 = 28 000 Kč
-    expect(result.series[24].manualCost).toBeCloseTo(140000, 6);
-    expect(result.series[24].checkCost).toBeCloseTo(28000, 6);
-    for (const point of result.series) {
-      expect(point.manualCost - point.checkCost).toBeCloseTo(point.savings, 6);
+  it("zastávky posuvníku jsou rostoucí a obsahují 300, 1 000, 3 000 a 10 000", () => {
+    for (let index = 1; index < INVOICE_STOPS.length; index += 1) {
+      expect(INVOICE_STOPS[index]).toBeGreaterThan(INVOICE_STOPS[index - 1]);
     }
-  });
-});
-
-describe("zastávky posuvníku faktur", () => {
-  it("pokrývají celý rozsah vzestupně a obsahují výchozí hodnotu", () => {
-    expect(INVOICE_STOPS[0]).toBe(50);
-    expect(INVOICE_STOPS[INVOICE_STOPS.length - 1]).toBe(3000);
-    expect(INVOICE_STOPS.every((value, index) => index === 0 || value > INVOICE_STOPS[index - 1])).toBe(true);
-    expect(INVOICE_STOPS).toContain(DEFAULT_INPUT.invoicesPerMonth);
+    for (const value of [300, 500, 1000, 3000, 10000]) expect(INVOICE_STOPS).toContain(value);
   });
 
-  it("najde nejbližší zastávku k zapsané hodnotě", () => {
-    expect(INVOICE_STOPS[nearestStopIndex(INVOICE_STOPS, 200)]).toBe(200);
-    expect(INVOICE_STOPS[nearestStopIndex(INVOICE_STOPS, 330)]).toBe(325);
-    expect(INVOICE_STOPS[nearestStopIndex(INVOICE_STOPS, 1240)]).toBe(1200);
-    expect(nearestStopIndex(INVOICE_STOPS, 99999)).toBe(INVOICE_STOPS.length - 1);
-  });
-});
-
-describe("clampInput", () => {
-  it("omezí vstupy na rozsah kalkulačky", () => {
-    expect(
-      clampInput({ invoicesPerMonth: 10, manualMinutes: 99, hourlyCost: Number.NaN, checkMinutes: 0 }),
-    ).toEqual({ invoicesPerMonth: 50, manualMinutes: 7, hourlyCost: 250, checkMinutes: 0.5 });
+  it("nearestStopIndex najde nejbližší zastávku", () => {
+    expect(INVOICE_STOPS[nearestStopIndex(INVOICE_STOPS, 1040)]).toBe(1000);
+    expect(INVOICE_STOPS[nearestStopIndex(INVOICE_STOPS, 9999)]).toBe(10000);
   });
 });

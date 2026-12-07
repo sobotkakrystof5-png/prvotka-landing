@@ -3,7 +3,7 @@ import { cs } from "@/content/cs";
 
 /**
  * Popis webu pro AI asistenty (llms.txt). Text pochází jen ze `site.ts` a `cs.ts`,
- * nic se tu nevymýšlí: cena, slib o datech ani tým se neuvádí.
+ * nic se tu nevymýšlí. Cena jen při `site.showPrice`, slib o datech ani tým se neuvádí.
  */
 export const dynamic = "force-static";
 
@@ -18,7 +18,13 @@ ${site.name} je aplikace na míru pro účetní kanceláře v České republice.
 Podporované účetní programy: ${site.accountingPrograms.join(", ")}.
 
 Provozovatel: ${site.ceo}, IČO ${site.ico}, OSVČ, neplátce DPH.
-
+${
+  site.showPrice
+    ? `\nCena: od ${new Intl.NumberFormat("cs-CZ").format(site.price)} Kč jednorázově${
+        site.monthlyFee === null ? "" : `, správa ${new Intl.NumberFormat("cs-CZ").format(site.monthlyFee)} Kč měsíčně`
+      }. Neplátce DPH, DPH se nepřičítá.\n`
+    : ""
+}
 ## Kontakt
 
 - E-mail: ${site.email}

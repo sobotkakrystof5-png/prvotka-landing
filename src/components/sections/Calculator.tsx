@@ -6,8 +6,8 @@ import { ContactLink } from "@/components/layout/ContactLink";
 import { CalculatorWidget } from "./CalculatorWidget";
 
 /**
- * (03) Kalkulačka úspor. Hned po problému: návštěvník si spočítá vlastní
- * čísla jako účetní výkaz (dnes, s aplikací, rozdíl). Nadpis, poznámky pod
+ * (03) Kalkulačka návratnosti. Hned po problému: návštěvník si spočítá vlastní
+ * čísla (cena minuty účetní → Kč na faktuře → návratnost ceny). Nadpis, poznámky pod
  * čarou a výzva se renderují na serveru, interaktivní je jen kalkulačka.
  */
 const FIGURES: Figure[] = [
