@@ -109,9 +109,6 @@ const raw = {
   },
 
   proc: {
-    // Příběh podle zadavatele (2026-10-03). Bez počtu kanceláří a bez citací, nemáme je doložené.
-    story:
-      "Když jsme rozjížděli Alteno, obvolávali jsme účetní kvůli novým zakázkám. Všichni řešili to samé.",
     title: "Každou fakturu dnes někdo přepisuje *ručně*.",
     items: [
       "Faktury chodí v PDF, jako sken i fotka z mobilu.",
@@ -458,15 +455,21 @@ const raw = {
   },
 
   custom: {
-    title: "Aplikace navržená přesně pro *vaši kancelář*",
-    lead: "Žádný krabicový program, kterému se musíte přizpůsobit. Aplikaci stavíme jen pro vaši kancelář, podle toho, jak u vás s fakturami opravdu pracujete.",
-    stepsTitle: "Jak spolu postupujeme",
+    title: "Aplikace postavená přesně podle *vašich potřeb*",
+    lead: "Žádný krabicový program, kterému byste se museli přizpůsobit. Aplikaci postavíme jen pro vaši kancelář a postaráme se o všechno, od prvního rozhovoru po spuštění.",
+    stepsLabel: "Jak spolu postupujeme",
+    stepsTitle: "Vy nic řešit nemusíte. O všechno se postaráme my.",
+    stepOwner: "děláme my",
     steps: [
-      { title: "Rozbor", text: "Projdeme, jak k vám faktury chodí a v čem účtujete." },
-      { title: "Nastavení", text: "Aplikaci nastavíme na váš program a vaše zvyklosti." },
-      { title: "Zkouška", text: "Vyzkoušíme ji na vašich skutečných fakturách." },
-      { title: "Předání", text: "Zaškolíme vás a necháme vás pracovat." },
+      { title: "Přijít", text: "Přijdeme za vámi a projdeme, jak k vám faktury chodí a v čem účtujete." },
+      { title: "Pochopit", text: "Sepíšeme vaše zvyklosti: střediska, předkontace, číselné řady i výjimky." },
+      { title: "Postavit", text: "Aplikaci postavíme jen pro vás a vyzkoušíme ji na vašich skutečných fakturách." },
+      { title: "Spustit", text: "Zaškolíme vás a aplikaci spustíme. Vy už jen kontrolujete a importujete." },
     ],
+    split: {
+      you: { label: "Od vás", text: "Jeden rozhovor a pár skutečných faktur na zkoušku." },
+      us: { label: "Od nás", text: "Všechno ostatní." },
+    },
     counterLabel: (current: number, total: number) => `Bod ${current} z ${total}`,
     items: [
       {
@@ -543,77 +546,79 @@ const raw = {
     data: dataPromise ? { key: "data", title: dataPromise.title, text: dataPromise.text } : null,
   },
 
-  // Bez čísel: „kolikrát víc faktur“ ani hodiny nejsou změřené, čísla ukazuje jen kalkulačka.
+  // Konkrétní situace místo kategorií. Vpravo stav, jaký ukáže aplikace, a jen
+  // tvrzení, která stránka říká i jinde (vytěžení, součty a DPH, duplicity, hledání).
+  // Bez čísel: časy a koruny ukazuje jen kalkulačka. Soubory a dodavatelé jsou ukázkové.
   // Tvary názvu („s Prvotkou“) jsou psané ručně, `site.name` se neskloňuje.
   benefits: {
-    title: "Víc faktur za den, víc času na *podnikání*",
-    lead: "Faktury i lidé zůstanou stejní. Jen je už nikdo nepřepisuje. Podívejte se, co se tím ve vaší firmě změní.",
-    columns: { label: "Co se změní", manual: "Dnes, ručně", app: "S Prvotkou" },
+    title: "Pět faktur z obyčejného *měsíce*",
+    lead: "Žádná procenta ani velké sliby. Jen to, co se stane s fakturami, které vám chodí už dnes.",
+    columns: { label: "Co přijde", manual: "Dnes, ručně", app: "S Prvotkou" },
     manualShort: "Dnes",
     rows: [
       {
-        label: "Čas",
-        manual: "Každou fakturu přepisujete pole po poli.",
+        label: "Faktura v PDF",
+        file: "faktura_2026045.pdf",
+        manual:
+          "Otevřete ji vedle účetního programu a opisujete: dodavatel, IČO, DIČ, číslo, data, základ, DPH, celkem.",
         app: {
-          title: "Fakturu jen zkontrolujete",
-          text: "Údaje vyčte Prvotka. Hodiny, které padly na přepis, máte na klienty a na podnikání.",
+          status: "vyplněno, ke kontrole",
+          tone: "ok",
+          text: "Pole jsou vyplněná. Projdete je očima, potvrdíte a ISDOC naimportujete.",
         },
       },
       {
-        label: "Faktur za den",
-        manual: "Tolik, kolik stihnete přepsat.",
+        label: "Fotka z mobilu",
+        file: "IMG_4471.jpg",
+        manual: "Zvětšujete rozmazané číslice a odhadujete, jestli je to osmička, nebo trojka.",
         app: {
-          title: "Zvládnete jich víc",
-          text: "Se stejným počtem lidí, protože přepisování odpadne.",
+          status: "vyčteno",
+          tone: "ok",
+          text: "Fotka i sken se vytěží stejně jako PDF. Originál máte při kontrole hned vedle údajů.",
         },
       },
       {
-        label: "Peníze",
-        manual: "Platíte hodiny strávené opisováním.",
+        label: "Dvě sazby DPH",
+        file: "faktura_0425.pdf",
+        manual: "Základ a daň sčítáte pro každou sazbu zvlášť. Přehozené číslice se najdou až při kontrole.",
         app: {
-          title: "Neplatíte za přepis",
-          text: "Ani za zpracovaný doklad. Aplikace je vaše, ať projde sto faktur, nebo tři tisíce.",
+          status: "součty nesedí, ke kontrole",
+          tone: "warn",
+          text: "Součty a DPH přepočítá sama. Když nesedí, fakturu označí a vy víte, kam se podívat.",
         },
       },
       {
-        label: "Chyby",
-        manual: "Součty a DPH počítáte ručně. Překlep se snadno přehlédne.",
+        label: "Stejná faktura dvakrát",
+        file: "e-mail i pošta, č. 2026045",
+        manual: "Na dvojí zaúčtování se často přijde, až když nesedí saldo dodavatele.",
         app: {
-          title: "Součty a DPH se přepočítají samy",
-          text: "Podezřelou fakturu označí a duplicitu nepustí do exportu.",
+          status: "duplicita, mimo export",
+          tone: "warn",
+          text: "Druhou kopii pozná a do exportu ji nepustí.",
         },
       },
       {
-        label: "Přehled",
-        manual: "Faktury hledáte v e-mailech a ve složkách.",
+        label: "Klient chce fakturu z března",
+        file: "hledám: Dodavatel A, březen",
+        manual: "Prohledáváte e-maily, přílohy a sdílený disk. Podle toho, kdo ji kam uložil.",
         app: {
-          title: "Všechny faktury firmy na jednom místě",
-          text: "Najdete je podle dodavatele, čísla nebo data. Originál, vytěžené údaje i ISDOC leží u sebe.",
+          status: "nalezeno",
+          tone: "ok",
+          text: "Najdete ji podle dodavatele, čísla nebo data. Originál, vytěžené údaje i ISDOC leží u sebe.",
         },
-      },
-      {
-        label: "Bezpečnost",
-        manual: "Faktury leží v e-mailech, přílohách a na sdílených discích.",
-        // Slib „neopustí vaši firmu“ jen při `site.dataStaysOnPremise === true`.
-        app:
-          site.dataStaysOnPremise === true && dataPromise
-            ? { title: dataPromise.title, text: dataPromise.text }
-            : {
-                title: "Přístup mají jen vaši lidé",
-                text: "Aplikace patří jen vaší firmě. Nikdo zvenku se do ní nepřihlásí.",
-              },
       },
     ],
     // Jen při `site.showPrice`.
     costRow: {
       label: "Cena",
+      file: "",
       manual: "Hodiny práce každý měsíc.",
-      app: { title: priceLine, text: `K tomu ${feeLine}.` },
+      app: { status: priceLine, tone: "ok", text: `K tomu ${feeLine}.` },
     },
     footnote: {
       before: "Kolik hodin a korun to dělá právě u vás, ukazuje ",
       link: "kalkulačka",
-      after: ". Čas na kontrolu s Prvotkou zatím měříme.",
+      after: ". Čas na kontrolu s Prvotkou zatím měříme. Názvy souborů a dodavatelů jsou ukázkové.",
     },
   },
 
@@ -707,19 +712,14 @@ const raw = {
     title: "Skoro všude jsem slyšel to samé. Tak to řeším.",
     role: "CEO",
     story: [
-      "Když jsme rozjížděli Alteno a hledali zakázky, volal jsem hodně účetním kancelářím. Skoro v každé jsem narazil na stejnou věc. Faktury chodí v PDF, naskenované nebo vyfocené mobilem a někdo je musí přepsat do účetního programu.",
-      "Je to hodiny práce, kterou nikdo nechce dělat, a chyba se v ní schová snadno. Ve Vizeonu stavím weby a aplikace na míru, v Alteno automatizuji firemní procesy. Tady obojí spojuju. Každá kancelář dostane aplikaci postavenou pro sebe a s jedním cílem: ušetřit jí čas a peníze.",
+      "Jsem mladý podnikatel a baví mě řešit problémy. Při hledání zakázek jsem volal hodně účetním kancelářím a viděl jsem, co se v českém účetnictví opravdu děje. Faktury chodí v PDF, naskenované nebo vyfocené mobilem a někdo je musí ručně přepsat do účetního programu.",
+      "Jsou to hodiny práce, kterou nikdo nechce dělat, a chyba se v ní schová snadno. Rozhodl jsem se to vyřešit. Každá kancelář dostane aplikaci postavenou pro sebe a s jedním cílem: ušetřit jí čas a peníze.",
     ],
     team: teamLine,
-    photoAlt: "Kryštof Sobotka, CEO",
+    photoAlt: "Ilustrovaný portrét: Kryštof Sobotka, CEO",
     video: {
-      placeholder: "Video připravujeme",
       play: "Přehrát video (2:00)",
       duration: "2:00",
-    },
-    brands: {
-      title: "Značky za produktem",
-      pause: "Pozastavit pás značek",
     },
   },
 
@@ -790,7 +790,7 @@ const raw = {
     emailLabel: "E-mail",
     phoneLabel: "Telefon",
     icoLabel: "IČO",
-    photoAlt: "Kryštof Sobotka",
+    photoAlt: "Ilustrovaný portrét: Kryštof Sobotka",
     expect: {
       title: "Co můžete čekat",
       responseTime: (value: string) => `Odpovím do ${value}.`,
@@ -836,12 +836,14 @@ const raw = {
   footer: {
     tagline: "Aplikace na míru, která převádí faktury z PDF, skenů a fotek do ISDOC pro účetní program.",
     sectionsTitle: "Na stránce",
-    brandsTitle: "Značky",
     legalTitle: "Právní informace",
     privacy: "Ochrana osobních údajů",
     terms: "Obchodní podmínky",
     vat: "nejsem plátce DPH",
     icoPrefix: "IČO",
+    madeByPrefix: "Vyrobil",
+    madeByName: "VIZEON",
+    madeByUrl: "https://vizeon.cz",
   },
 
   legal: {

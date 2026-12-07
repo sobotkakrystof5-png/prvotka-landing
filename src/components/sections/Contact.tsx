@@ -7,7 +7,7 @@ import { ContactFormLoader } from "./ContactFormLoader";
 
 /**
  * (10) Kontakt. Vlevo kontaktní údaje a „Co můžete čekat“ jen z ověřených
- * faktů, vpravo formulář na `paper-deep`. Na mobilu je formulář hned pod nadpisem.
+ * faktů, vpravo formulář na listu (`sheet`), stejně jako ostatní karty. Na mobilu je formulář hned pod nadpisem.
  */
 export function Contact() {
   const { contact } = cs;
@@ -22,7 +22,6 @@ export function Contact() {
     <Section
       id="kontakt"
       spacing="pt-20 pb-24 lg:pt-28 lg:pb-32"
-      className="border-t-[3px] border-double border-rule"
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-10">
         <div className="lg:col-span-5 lg:row-start-1">
@@ -31,7 +30,7 @@ export function Contact() {
           </SectionTitle>
         </div>
 
-        <div className="rounded-sm border border-rule bg-paper-deep p-5 sm:p-8 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+        <div className="rounded-sm border border-rule bg-sheet p-5 shadow-paper sm:p-8 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
           <ContactFormLoader />
           <noscript>
             <p className="mt-4 text-[0.95rem]">

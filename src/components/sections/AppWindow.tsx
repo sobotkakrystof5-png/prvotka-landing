@@ -79,7 +79,7 @@ export function AppWindow() {
         <SampleBadge>{app.sample}</SampleBadge>
       </div>
 
-      <div className="overflow-hidden rounded-[6px] border border-field-border bg-sheet shadow-paper">
+      <div className="overflow-hidden rounded-sm border border-rule bg-sheet shadow-paper">
         {/* Titulní lišta okna */}
         <div className="flex items-center gap-3 border-b border-rule bg-paper-deep px-4 py-2.5">
           <span aria-hidden="true" className="flex gap-1.5">

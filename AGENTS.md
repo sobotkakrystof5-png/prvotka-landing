@@ -26,7 +26,7 @@ Blok „This is NOT the Next.js you know“ nahoře vkládá `next dev`. Nemazat
 | **Co se staví** | Marketingová landing page produktu, ne aplikace samotná. |
 | **Cílová skupina** | Účetní kanceláře v ČR. |
 | **Jediná konverze** | Domluvit hovor přes kontaktní formulář. Každá sekce k němu vede. |
-| **Provozovatel** | Kryštof Sobotka, CEO, OSVČ, neplátce DPH. Značky za produktem: Alteno, Vizeon, ZakazIQ. |
+| **Provozovatel** | Kryštof Sobotka, CEO, OSVČ, neplátce DPH. Značky za produktem (Alteno, Vizeon, ZakazIQ) se na webu neuvádějí (2026-12-07). |
 | **Typ webu** | Jednostránková landing page s kotvami + právní stránky + 404. Závazné rozhodnutí. |
 | **Jazyk** | Čeština (obsah, dokumentace, commity). |
 | **Doména** | `[PLACEHOLDER]` |
@@ -87,7 +87,6 @@ Faktura - systems/
 ├── .github/workflows/security.yml  lint, typy, testy, build, audit, gitleaks, hlavičky
 ├── .env.example                    vzor proměnných prostředí
 ├── public/.well-known/security.txt
-├── public/brands/                  loga Alteno, Vizeon, ZakazIQ (SVG převzatá z webů značek)
 └── src/
     ├── proxy.ts                    CSP s nonce
     ├── app/
@@ -118,7 +117,7 @@ Faktura - systems/
 
 Pořadí sekcí (`src/lib/sections.ts`, závazné, změněno 2026-10-03): Úvod, Proč to řešit, Kalkulačka, Jak to funguje, Co vám to přinese, Na míru, Případová studie (jen s daty), Kdo za tím stojí, Časté dotazy, Kontakt. Čísla „(01)“ až „(09)“ se počítají z viditelných sekcí. Sekce 02 a 03 končí větou s odkazem na další sekci.
 
-- **Proč to řešit** (brief 6.2): příběh (rozjezd Alteno) → ruční přepis s překlepem (`ManualRetype`) → „Proto vznikla Prvotka“ → okno aplikace ve stylu Docker Desktop (`AppWindow`, časová osa `appWindowTimeline.ts`). Obě ukázky běží jednou přes `src/lib/useOneShotTimeline.ts`, do 5 s, s „Přehrát znovu“. Žádná čísla.
+- **Proč to řešit** (brief 6.2): ruční přepis s překlepem (`ManualRetype`) → „Proto vznikla Prvotka“ → okno aplikace ve stylu Docker Desktop (`AppWindow`, časová osa `appWindowTimeline.ts`). Obě ukázky běží jednou přes `src/lib/useOneShotTimeline.ts`, do 5 s, s „Přehrát znovu“. Žádná čísla.
 
 - **Navbar:** logo vlevo, odkazy uprostřed (Úspora, Jak to funguje, Na míru, O nás, Časté dotazy, Kontakt), „Kontaktní formulář“ vpravo (posun na `#kontakt` + fokus na první pole). Statický `[OVĚŘIT]`. Pod 1024 px Sheet zprava.
 - **Workflow** (brief 6.3): PDF → systém → ISDOCX → účetní program, jeden běh při vstupu do viewportu, pauza a „Spustit znovu“. Import provádí účetní.
@@ -150,7 +149,7 @@ Pořadí sekcí (`src/lib/sections.ts`, závazné, změněno 2026-10-03): Úvod,
 - Jeden rádius pro celý web (3 px). Výjimka: kulaté úchyty posuvníku a porty ve workflow.
 - Světlý režim. Tmavý jen po schválení zadavatelem.
 - **Žádný šablonovitý AI vzhled:** žádné fialovomodré gradienty, glassmorphism, mřížky stejných karet, emoji, nepřestylované shadcn/ui.
-- Média: video zatím není, fotka CEO je v `public/ceo.jpg` (loga značek Alteno, Vizeon, ZakazIQ jsou v `public/brands/`), video je označený placeholder s pevným `aspect-ratio`. Žádné fotobanky.
+- Média: video zatím není, ilustrovaný avatar CEO je v `public/ceo.jpg`, video je označený placeholder s pevným `aspect-ratio`. Žádné fotobanky.
 
 ---
 

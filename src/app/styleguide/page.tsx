@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 const COLORS = [
   { token: "paper", hex: "#F6F1E8", className: "bg-paper", note: "hlavní podklad" },
-  { token: "paper-deep", hex: "#EDE5D8", className: "bg-paper-deep", note: "střídání sekcí, formulář" },
+  { token: "paper-deep", hex: "#EDE5D8", className: "bg-paper-deep", note: "lišta okna aplikace, stav „zpracovává se“ (sekce už nestřídá)" },
   { token: "sheet", hex: "#FCFAF5", className: "bg-sheet", note: "NOVÝ: papír dokumentu, pole formuláře" },
   { token: "ink", hex: "#1A1916", className: "bg-ink", note: "text: 15,6 : 1 na paper" },
   { token: "ink-muted", hex: "#5E5A52", className: "bg-ink-muted", note: "6,1 : 1 na paper, 5,5 : 1 na paper-deep" },

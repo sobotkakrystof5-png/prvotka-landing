@@ -1,5 +1,4 @@
 import { ArrowDownIcon } from "lucide-react";
-import { site } from "@/config/site";
 import { cs } from "@/content/cs";
 import { Section, SectionTitle } from "@/components/layout/Section";
 import { MarginFigures, type Figure } from "@/components/motifs/MarginFigures";
@@ -8,8 +7,7 @@ import { AppWindow } from "./AppWindow";
 import { ManualRetype } from "./ManualRetype";
 
 /**
- * (02) Proč to řešit. Jeden příběh ve čtyřech krocích: jak jsme na problém
- * přišli (rozjezd Alteno), co se v kancelářích děje dnes (živý ruční přepis
+ * (02) Proč to řešit. Co se v kancelářích děje dnes (živý ruční přepis
  * s překlepem), proto vznikla aplikace a jak vypadá (okno aplikace).
  * Záměrně bez čísel: hodiny a koruny si návštěvník spočítá v další sekci.
  */
@@ -30,29 +28,11 @@ export function Problem() {
   return (
     <Section
       id="proc"
-      tone="deep"
       spacing="pt-20 pb-24 lg:pt-32 lg:pb-32"
       decoration={<MarginFigures figures={FIGURES} />}
     >
-      {/* 1. Jak jsme na to přišli */}
-      <figure className="relative max-w-[52rem] border-l-[3px] border-accent pl-6 sm:pl-10">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-11 left-5 select-none font-heading text-[5.5rem] leading-none text-accent sm:-top-14 sm:left-9 sm:text-[7rem]"
-        >
-          „
-        </span>
-        <blockquote className="pt-8 font-heading text-[clamp(1.6rem,3.1vw,2.6rem)] leading-[1.22] tracking-[-0.015em] text-ink sm:pt-10">
-          {proc.story}
-        </blockquote>
-        <figcaption className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="text-[1.05rem] font-semibold text-ink">{site.ceo}</span>
-          <span className="type-label">CEO</span>
-        </figcaption>
-      </figure>
-
-      {/* 2. Co se děje dnes */}
-      <div className="mt-16 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
+      {/* 1. Co se děje dnes */}
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <SectionTitle
             id="proc"
@@ -81,7 +61,7 @@ export function Problem() {
         </div>
       </div>
 
-      {/* 3. Obrat: proto vznikla aplikace */}
+      {/* 2. Obrat: proto vznikla aplikace */}
       <div className="mt-24 border-t-[3px] border-double border-rule pt-14 lg:mt-32 lg:pt-20">
         <h3 className="max-w-[20ch] font-heading text-[clamp(2.1rem,4vw,3.4rem)] leading-[1.06] tracking-[-0.022em]">
           <RichText text={proc.turn.title} />
@@ -89,7 +69,7 @@ export function Problem() {
         <p className="type-lead mt-6 max-w-[58ch] text-ink">{proc.turn.text}</p>
       </div>
 
-      {/* 4. Takhle vypadá */}
+      {/* 3. Takhle vypadá */}
       <div className="mt-14">
         <AppWindow />
       </div>

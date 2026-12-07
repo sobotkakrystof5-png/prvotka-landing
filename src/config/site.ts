@@ -17,18 +17,6 @@ export interface CaseStudy {
   quote?: { text: string; author: string; role: string };
 }
 
-export interface Brand {
-  name: string;
-  description: string;
-  url: string | null;
-  /**
-   * Logo v `public/brands/`, převzaté z webu značky a přebarvené pro světlý
-   * podklad. `width` a `height` jsou rozměry v pásu značek v px, poměr stran
-   * odpovídá `viewBox`, výška vyrovnává optickou velikost písma mezi logy.
-   */
-  logo: { src: string; width: number; height: number };
-}
-
 export interface SiteConfig {
   name: string;
   domain: string;
@@ -55,7 +43,6 @@ export interface SiteConfig {
   /** „Co můžete čekat“ v kontaktu. Neověřené body (`null`) se nezobrazí. */
   responseTime: string | null;
   introCallLength: string | null;
-  brands: readonly Brand[];
   /** Veřejné profily firmy (LinkedIn, Facebook) pro `sameAs` ve strukturovaných datech. Prázdné pole = nevykreslí se. */
   profiles: readonly string[];
 }
@@ -78,26 +65,6 @@ export const site: SiteConfig = {
   responseTime: null, // [DOBA ODPOVĚDI]
   introCallLength: null, // [DÉLKA ÚVODNÍHO HOVORU]
   profiles: [], // [PROFILY – LinkedIn, Facebook doplní zadavatel]
-  brands: [
-    {
-      name: "Alteno",
-      description: "automatizace firemních procesů",
-      url: "https://alteno.cz",
-      logo: { src: "/brands/alteno.svg", width: 179, height: 24 },
-    },
-    {
-      name: "Vizeon",
-      description: "weby a aplikace na míru",
-      url: "https://vizeon.cz",
-      logo: { src: "/brands/vizeon.svg", width: 151, height: 26 },
-    },
-    {
-      name: "ZakazIQ",
-      description: "klientský rezervační systém",
-      url: "https://www.zakaziq.cz",
-      logo: { src: "/brands/zakaziq.svg", width: 176, height: 40 },
-    },
-  ],
 };
 
 /** Je hodnota zatím jen placeholder ve tvaru `[NĚCO]`? */

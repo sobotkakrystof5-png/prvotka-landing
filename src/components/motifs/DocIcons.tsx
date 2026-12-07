@@ -60,6 +60,31 @@ export function FileIcon({ label, className }: IconProps & { label: string }) {
   );
 }
 
+/**
+ * Účetní program jako rozevřená účetní kniha: linkované řádky a na pravé
+ * straně sloupec částek. Navazuje na motiv linkování stránky, místo obecné
+ * knihy z `lucide-react`.
+ */
+export function LedgerIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cn("size-11", className)}
+    >
+      <path d="M24 10.5c-3-1.5-7.5-2-18.25-1.75v29.5C16.5 38 21 38.5 24 40c3-1.5 7.5-2 18.25-1.75V8.75C31.5 8.5 27 9 24 10.5Z" />
+      <path d="M24 10.5V40" />
+      <path d="M9.5 16h10.5M9.5 21h10.5M9.5 26h10.5M9.5 31h7" opacity="0.55" />
+      <path d="M28 16h10.5M28 21h10.5M28 26h10.5M28 31h10.5M34.5 13.5v20" opacity="0.55" />
+    </svg>
+  );
+}
+
 /** ISDOCX: uvnitř strukturované řádky jako `<isdoc:Invoice>`. */
 export function IsdocxIcon({ className }: IconProps) {
   return (

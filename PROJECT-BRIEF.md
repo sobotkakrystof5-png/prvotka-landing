@@ -48,7 +48,7 @@ Pokud si nejsi jistý, jestli prvek nepůsobí šablonovitě, navrhni origináln
 - **Doména:** `[DOMÉNA]`.
 - **Co produkt dělá:** Účetní kanceláři nebo firmě postavíme aplikaci přímo pro ni. Aplikace převede faktury v PDF, skenech nebo fotkách do ISDOC/ISDOCX, který firma naimportuje do svého účetního programu (například POHODA). Účetní je tak nemusí ručně přepisovat.
 - **Cílová skupina:** účetní firmy a kanceláře, hlavně s vyšším objemem faktur. Stránku budeme posílat konkrétním firmám osobně.
-- **Pozice:** startup, který mění práci účetních. Příběh (upřesněno 2026-10-03): při rozjezdu Alteno (AI automatizace) jsme hledali zakázky u účetních, obvolali jich hodně a skoro v každé kanceláři řešili to samé, hodiny přepisování faktur kvůli formátu. Proto vznikl tento startup. Bez počtu kanceláří a bez citací, dokud nejsou doložené. Tváří značky je CEO Kryštof Sobotka.
+- **Pozice:** startup, který mění práci účetních. Příběh (upřesněno 2026-10-03): při hledání zakázek jsme obvolali hodně účetních a skoro v každé kanceláři řešili to samé, hodiny přepisování faktur kvůli formátu. Proto vznikl tento startup. Bez počtu kanceláří a bez citací, dokud nejsou doložené. Tváří značky je CEO Kryštof Sobotka.
 - **Hodnota (2026-10-03):** neprodáváme software, prodáváme výsledek. Ke každé zakázce přistupujeme individuálně, každá aplikace je postavená pro jednu firmu, přístup do ní má jen ta firma a cíl je pokaždé stejný: ušetřit jí čas a peníze. Zakladatel má zkušenost s weby a aplikacemi na míru (Vizeon) a s automatizací firemních procesů (Alteno).
 - **Cíl stránky:** jediná akce – domluvit hovor (formulář v sekci Kontakt). Stránka prodává úsporu času a peněz, ne systém.
 
@@ -262,11 +262,10 @@ Každá sekce má vlastní kompozici. Číslování „(01)“ až „(09)“ u 
 - **Pozadí:** účetní linkování a čísla tónem v tónu po stranách.
 
 ### 6.2 Proč to řešit – `#proc` (přepracováno 2026-10-03)
-Jeden příběh ve čtyřech krocích. **Záměrně bez čísel**, „17 h“ ani „3–7 minut“ tu nejsou (nejde o změřená data). Hodiny a koruny si návštěvník spočítá v kalkulačce hned pod tím.
-1. **Jak jsme na to přišli:** hlas zakladatele (rozjezd Alteno, obvolané účetní kanceláře, skoro všude to samé), s podpisem „Kryštof Sobotka, CEO“.
-2. **Co se děje dnes:** nadpis „Každou fakturu dnes někdo přepisuje ručně.“ a tři krátké body ve velkém písmu (formáty, ISDOC, překlep). Vedle živá ukázka ručního přepisu: naskenovaná faktura a formulář účetního programu, kam se údaje vypisují znak po znaku. U částky se přehodí dvě číslice (12 480 → 12 840), doklad se uloží i s chybou. Bez razítka.
-3. **Obrat:** „Proto vznikla Prvotka.“ a věta o individuálním přístupu a cíli ušetřit čas a peníze.
-4. **Okno aplikace ve stylu Docker Desktop:** postranní menu (Faktury, Ke kontrole, Export ISDOCX, Archiv), do okna dopadne šest souborů a každý řádek ukáže jednu skutečnou funkci: vytěžení z PDF, skenu i fotky, převzetí přílohy ISDOC, upozornění „součet nesedí“, ochrana proti dvojímu zpracování. Po doběhnutí se dá filtrovat a klikem otevřít vytěžené údaje. Štítek „Ukázka s vymyšlenými daty“.
+Jeden příběh ve třech krocích (citát zakladatele o rozjezdu Alteno odstraněn 2026-12-07 na pokyn zadavatele). **Záměrně bez čísel**, „17 h“ ani „3–7 minut“ tu nejsou (nejde o změřená data). Hodiny a koruny si návštěvník spočítá v kalkulačce hned pod tím.
+1. **Co se děje dnes:** nadpis „Každou fakturu dnes někdo přepisuje ručně.“ a tři krátké body ve velkém písmu (formáty, ISDOC, překlep). Vedle živá ukázka ručního přepisu: naskenovaná faktura a formulář účetního programu, kam se údaje vypisují znak po znaku. U částky se přehodí dvě číslice (12 480 → 12 840), doklad se uloží i s chybou. Bez razítka.
+2. **Obrat:** „Proto vznikla Prvotka.“ a věta o individuálním přístupu a cíli ušetřit čas a peníze.
+3. **Okno aplikace ve stylu Docker Desktop:** postranní menu (Faktury, Ke kontrole, Export ISDOCX, Archiv), do okna dopadne šest souborů a každý řádek ukáže jednu skutečnou funkci: vytěžení z PDF, skenu i fotky, převzetí přílohy ISDOC, upozornění „součet nesedí“, ochrana proti dvojímu zpracování. Po doběhnutí se dá filtrovat a klikem otevřít vytěžené údaje. Štítek „Ukázka s vymyšlenými daty“.
 - Obě ukázky běží jednou při vstupu do viewportu, do 5 s, s tlačítkem „Přehrát znovu“. Při `prefers-reduced-motion` rovnou koncový stav.
 - Na konci věta „Kolik hodin to stojí vaši kancelář? Spočítejte si to.“ s odkazem na kalkulačku.
 
@@ -324,6 +323,8 @@ Pod demem štítek „Ukázka s vymyšlenými daty“. Tři kroky textem pod dem
 ### 6.5 Co vám to přinese – `#prinos`
 Porovnání bez aplikace a s aplikací jako tabulka se dvěma sloupci. Inspirace přepínačem „před a po“ ze Sonnet: na mobilu přepínač Tabs „Ručně / S aplikací“.
 
+**Změněno 2026-12-07:** místo kategorií pět konkrétních situací (faktura v PDF, fotka z mobilu, dvě sazby DPH, stejná faktura dvakrát, dohledání faktury), vpravo stavový štítek jako v aplikaci a jedna věta. Tabulka níže je původní obsah, pokrývají ho tyto situace.
+
 Řádky s časy (3–7 min, cca 17 h) se 2026-10-03 vypustily, časy a peníze počítá kalkulačka nad touto sekcí. Tabulka je kvalitativní.
 
 | | Ruční přepis | S aplikací |
@@ -357,7 +358,7 @@ Porovnání bez aplikace a s aplikací jako tabulka se dvěma sloupci. Inspirace
 - Až bude: výchozí stav, změřený čas na fakturu před a po, výsledek, citace se souhlasem. Čísla jen změřená.
 
 ### 6.8 Kdo za tím stojí – `#kdo-za-tim-stoji`
-- **CEO Kryštof Sobotka:** fotka `[FOTO – placeholder]`, role, 2–3 věty příběhu v první osobě: volání účetním při rozjezdu Alteno, skoro všude stejný problém, zkušenost z Vizeonu a Alteno, cíl ušetřit kanceláři čas a peníze.
+- **CEO Kryštof Sobotka:** fotka `[FOTO – placeholder]`, role, 2–3 věty příběhu v první osobě: volání účetním při hledání zakázek, skoro všude stejný problém, cíl ušetřit kanceláři čas a peníze.
 - **Video (2 min):** klikací náhled s plakátem a délkou „2:00“, přehrání až po kliknutí, nikdy automaticky. Při `videoSrc === null` placeholder rámeček s textem „Video připravujeme“. Formát: self-hosted MP4/WebM s titulky (`<track>`), nebo YouTube přes `youtube-nocookie.com` načtený až po kliknutí. Zvolenou variantu zapiš do CSP.
 - **Pás značek:** plynule běžící pás (CSS animace, pauza při najetí myší, při `prefers-reduced-motion` statický řádek). Nadpis „Značky za produktem“, nikdy „S kým spolupracujeme“. Obsah:
   - Alteno – automatizace firemních procesů → alteno.cz

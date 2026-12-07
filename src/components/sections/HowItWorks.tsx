@@ -17,7 +17,6 @@ export function HowItWorks() {
     <Section
       id="jak-to-funguje"
       spacing="pt-20 pb-24 lg:pt-28 lg:pb-32"
-      className="border-t-[3px] border-double border-rule"
     >
       <SectionTitle id="jak-to-funguje" className="max-w-[18ch]">
         {howItWorks.title}

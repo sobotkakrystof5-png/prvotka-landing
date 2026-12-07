@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/config/site";
 import { cs } from "@/content/cs";
@@ -6,18 +5,16 @@ import { NAV_SECTIONS } from "@/lib/sections";
 import { withPlaceholders } from "@/components/motifs/Placeholder";
 import { Logo } from "./Logo";
 
-const FOOTER_LOGO_SCALE = 0.7;
-
 /**
- * Patička: název, věta o produktu, odkazy na sekce, značky, právní stránky
+ * Patička: název, věta o produktu, odkazy na sekce, právní stránky
  * a údaje o podnikateli. Smluvní stranou je OSVČ (brief, část 6.11).
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t-[3px] border-double border-rule bg-paper-deep">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr_1fr] lg:py-20">
+    <footer className="border-t-[3px] border-double border-rule bg-paper">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr] lg:py-20">
         <div className="max-w-[34ch]">
           <Logo />
           <p className="mt-5 text-[0.95rem] text-ink-muted">{cs.footer.tagline}</p>
@@ -31,38 +28,6 @@ export function SiteFooter() {
               </Link>
             </li>
           ))}
-        </FooterList>
-
-        <FooterList title={cs.footer.brandsTitle}>
-          {site.brands.map((brand) => {
-            // V patičce menší než v pásu značek, poměr stran zůstává.
-            const logo = (
-              <Image
-                src={brand.logo.src}
-                alt={brand.name}
-                width={Math.round(brand.logo.width * FOOTER_LOGO_SCALE)}
-                height={Math.round(brand.logo.height * FOOTER_LOGO_SCALE)}
-                unoptimized
-                className="block"
-              />
-            );
-            return (
-              <li key={brand.name}>
-                {brand.url ? (
-                  <a
-                    href={brand.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block rounded-sm transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                  >
-                    {logo}
-                  </a>
-                ) : (
-                  <span className="inline-block">{logo}</span>
-                )}
-              </li>
-            );
-          })}
         </FooterList>
 
         <FooterList title={cs.footer.legalTitle}>
@@ -87,6 +52,12 @@ export function SiteFooter() {
           </span>
           <span>{cs.footer.vat}</span>
           <span className="tabular">© {year}</span>
+          <span className="sm:ml-auto">
+            {cs.footer.madeByPrefix}{" "}
+            <a href={cs.footer.madeByUrl} target="_blank" rel="noopener" className="link">
+              {cs.footer.madeByName}
+            </a>
+          </span>
         </p>
       </div>
     </footer>

@@ -2,23 +2,22 @@ import Image from "next/image";
 import { site } from "@/config/site";
 import { cs } from "@/content/cs";
 import { Section, SectionTitle } from "@/components/layout/Section";
-import { BrandMarquee } from "./BrandMarquee";
 import { VideoPlayer } from "./VideoPlayer";
 
 /**
  * (08) Kdo za tím stojí. Stránka vedená zakladatelem (princip Ben AI):
- * fotka, příběh v první osobě, video a pás vlastních značek.
- * Fotka je skutečná, video je zatím označený placeholder s pevným poměrem stran.
+ * fotka, příběh v první osobě a video.
+ * Portrét CEO je ilustrovaný avatar (public/ceo.jpg), podle skutečné podoby. Video se vykreslí, až bude vyplněné `site.videoSrc`; do té doby se nezobrazuje nic.
  */
 export function About() {
   const { about } = cs;
   return (
     <>
-      <Section id="kdo-za-tim-stoji" tone="deep" spacing="pt-20 pb-16 lg:pt-28 lg:pb-20">
+      <Section id="kdo-za-tim-stoji" spacing="pt-20 pb-16 lg:pt-28 lg:pb-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            {/* Fotka CEO: pevný aspect-ratio, žádný layout shift */}
-            <div className="relative aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-sm border border-field-border bg-paper">
+            {/* Avatar CEO: pevný aspect-ratio, žádný layout shift */}
+            <div className="relative aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-sm border border-rule bg-sheet shadow-paper">
               <Image
                 src="/ceo.jpg"
                 alt={about.photoAlt}
@@ -42,21 +41,14 @@ export function About() {
               {about.team && <p className="text-ink-muted">{about.team}</p>}
             </div>
 
-            <div className="mt-12 max-w-[44rem]">
-              {site.videoSrc ? (
+            {site.videoSrc && (
+              <div className="mt-12 max-w-[44rem]">
                 <VideoPlayer src={site.videoSrc} />
-              ) : (
-                <div className="ledger flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-sm border border-dashed border-field-border bg-paper text-center [--ledger-step:1.75rem]">
-                  <p className="font-heading text-[1.5rem]">{about.video.placeholder}</p>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </Section>
-      <div className="bg-paper-deep">
-        <BrandMarquee />
-      </div>
     </>
   );
 }

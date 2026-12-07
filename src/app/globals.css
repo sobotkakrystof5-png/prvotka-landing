@@ -10,6 +10,7 @@
  */
 :root {
   /* Barvy z briefu */
+  /* slop-exception: 06, krémový podklad (paper) a téměř černý text (ink) výslovně předepisuje brief (část 3, tabulka barev). Akcent je zelený, žádná zlatá. */
   --paper: #f6f1e8;
   --paper-deep: #ede5d8;
   --ink: #1a1916;
@@ -125,7 +126,6 @@
   --shadow-paper: var(--paper-shadow);
 
   --animate-caret: caret 1.06s steps(1, end) infinite;
-  --animate-marquee: marquee 38s linear infinite;
 }
 
 @keyframes caret {
@@ -136,15 +136,6 @@
   50%,
   100% {
     opacity: 0;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -390,22 +381,6 @@
       .figure-parallax[data-depth="far"] {
         animation-name: figure-drift-far;
       }
-    }
-  }
-
-  /* Pás značek: jediná povolená nekonečná animace, pauza při najetí a fokusu */
-  .marquee-track {
-    display: flex;
-    width: max-content;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .marquee-track[data-animate="true"] {
-      animation: var(--animate-marquee);
-    }
-    .marquee:hover .marquee-track,
-    .marquee:focus-within .marquee-track,
-    .marquee[data-paused="true"] .marquee-track {
-      animation-play-state: paused;
     }
   }
 

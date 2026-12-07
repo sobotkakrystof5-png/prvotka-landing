@@ -25,7 +25,7 @@ export function VideoPlayer({ src, captionsSrc }: { src: string; captionsSrc?: s
     <button
       type="button"
       onClick={() => setPlaying(true)}
-      className="group relative flex aspect-video w-full items-center justify-center rounded-sm border border-rule bg-paper-deep focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+      className="group relative flex aspect-video w-full items-center justify-center rounded-sm border border-rule bg-sheet shadow-paper focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
     >
       <span className="inline-flex items-center gap-3 rounded-sm bg-accent px-5 py-3 font-semibold text-sheet transition-colors group-hover:bg-accent-strong">
         <PlayIcon aria-hidden="true" strokeWidth={1.75} className="size-5" />

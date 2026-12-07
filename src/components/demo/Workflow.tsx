@@ -12,10 +12,10 @@ import {
   type MotionValue,
 } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
-import { BookOpenIcon, CheckIcon, PauseIcon, PlayIcon, RotateCcwIcon } from "lucide-react";
+import { CheckIcon, PauseIcon, PlayIcon, RotateCcwIcon } from "lucide-react";
 import { cs } from "@/content/cs";
 import { cn } from "@/lib/utils";
-import { IsdocxIcon, PdfIcon } from "@/components/motifs/DocIcons";
+import { IsdocxIcon, LedgerIcon, PdfIcon } from "@/components/motifs/DocIcons";
 import { LogoMark } from "@/components/motifs/LogoMark";
 import { withPlaceholders } from "@/components/motifs/Placeholder";
 import { SampleBadge } from "@/components/motifs/SampleBadge";
@@ -459,7 +459,7 @@ function NodeBody({ index, state, time }: { index: number; state: NodeState; tim
   const ready = time >= READY_TIME;
   return (
     <span className={cn("flex flex-1 flex-col items-start gap-3 transition-opacity duration-300", dim)}>
-      <BookOpenIcon aria-hidden="true" strokeWidth={1.5} className="size-11 text-ink" />
+      <LedgerIcon className="text-ink" />
       <span className="font-mono text-[1rem] font-semibold tracking-[0.04em] text-ink">
         {"programs" in node ? node.programs : null}
       </span>

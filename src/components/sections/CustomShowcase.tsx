@@ -6,7 +6,7 @@ import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
 /**
- * Seznam bodů „Na míru“ s počítadlem „01 / 05“ (princip Alteno).
+ * Seznam bodů „Na míru“ s počítadlem „01 / 05“.
  * Na desktopu je počítadlo v přilepeném levém sloupci a mění se podle bodu,
  * který je právě uprostřed okna (IntersectionObserver, žádný scroll listener).
  */

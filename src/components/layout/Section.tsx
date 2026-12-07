@@ -7,13 +7,12 @@ import { cn } from "@/lib/utils";
  * s dvojitou linkou a číslem sekce „(02)“ jako číslem řádku. Linky
  * jednotlivých sekcí na sebe navazují, takže okraj běží celou stránkou.
  * Kompozici obsahu si každá sekce určuje sama, rytmus (`spacing`) taky.
+ * Celý web má jeden podklad (`paper`), sekce odděluje vždy stejná dvojitá
+ * linka účetní knihy (sjednoceno 2026-12-07).
  */
-
-type Tone = "paper" | "deep";
 
 export function Section({
   id,
-  tone = "paper",
   spacing = "py-20 lg:py-28",
   className,
   contentClassName,
@@ -21,7 +20,6 @@ export function Section({
   decoration,
 }: {
   id: SectionId;
-  tone?: Tone;
   /** Svislé odsazení, společné pro okraj i obsah. Sekce dýchají různě. */
   spacing?: string;
   className?: string;
@@ -34,7 +32,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn("relative isolate", tone === "deep" ? "bg-paper-deep" : "bg-paper", className)}
+      className={cn("relative isolate border-t-[3px] border-double border-rule bg-paper", className)}
     >
       {decoration}
       <div className="wrap lg:grid lg:grid-cols-[var(--margin-col)_minmax(0,1fr)]">

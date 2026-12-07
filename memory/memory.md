@@ -14,6 +14,8 @@ Co se skutečně stalo, jaký je stav a proč. Pravidla formátu jsou v `pravidl
 
 Znovu se otevírají jen na výslovný pokyn zadavatele.
 
+- **2026-12-07** – Na webu se nikde nezmiňuje Alteno, ani v příběhu zakladatele. Příběh začíná „Při hledání zakázek jsem volal hodně účetním kancelářím…“.
+- **2026-12-07** – Na webu nejsou značky za produktem (Alteno, Vizeon, ZakazIQ): žádný pás log ani sloupec značek v patičce. Nahrazuje brief 6.10 a 6.11. Jedinou výjimkou je kredit „Vyrobil VIZEON“ s odkazem na vizeon.cz ve spodním řádku patičky (pokyn zadavatele 2026-12-07).
 - **2026-10-05** – Hlavní adresa webu je `https://prvotka.cz` bez www (canonical, sitemapa, JSON-LD), `www` přesměrovává na ni.
 - **2026-10-03** – Doména webu je `prvotka.cz`, protože cílem jsou primárně české účetní kanceláře (shodně s alteno.cz, vizeon.cz, zakaziq.cz). Zatím neregistrovaná.
 
@@ -57,8 +59,8 @@ Znovu se otevírají jen na výslovný pokyn zadavatele.
 - [ ] Lighthouse ověřit na náhledovém nasazení Vercel (lokálně Performance 90–91 při gzip a simulovaném 4G, těsně nad hranicí).
 - [ ] `memory/pravidla.md` (část 9) pořád odkazuje na `project-brief-prompt.md`. Soubor se mění jen na pokyn zadavatele: upravit na `PROJECT-BRIEF.md`?
 - [ ] Popisky výzvy: navbar „Kontaktní formulář“ (podle briefu), jinde „Domluvit hovor“. Design skill doporučuje jeden popisek pro jeden záměr. Nechat, nebo sjednotit?
+- [ ] Krok „Přijít“ v sekci Na míru slibuje „Přijdeme za vámi“: osobní návštěva vždy, nebo i online? Případně upravit text v `cs.custom.steps`.
 - [ ] Fotka CEO.
-- [ ] Potvrdit, že ZakazIQ = `https://www.zakaziq.cz` (doplněno 2026-10-03 podle domény, vede na přihlášení).
 - [ ] Video (natočení, hosting).
 - [ ] Souhlas TEPO s případovou studií.
 - [ ] Klíčová slova z Collabimu nebo jiného nástroje.
@@ -96,7 +98,78 @@ Aby to další session „neopravovala“ jako chybu.
 
 ## Changelog
 
+### 2026-12-07 – Commit, push a nasazení změn z 2026-12-07
+- **Co:** Všechny změny z 2026-12-07 (bez značek za produktem a zmínek o Alteno, ilustrovaný avatar CEO, sekce Co vám to přinese a Na míru, kredit VIZEON, LedgerIcon, bez placeholderu videa) commitnuté, rebasnuté na upgrade Next.js 16.4.2 (`35685bd`, `d890bd5`) a pushnuté na `main`. Push spouští produkční nasazení na Vercelu. Před pushem prošly lint, typy, 41 testů a build, diff bez nových skriptů, změn CSP a `dangerouslySetInnerHTML`.
+- **Proč:** Pokyn zadavatele „push teď vše na GitHub a na Vercel“.
+- **Dopad:** Repozitář je veřejný, proto `.agents/` a `prvotka.cz-audit/` zůstávají mimo git. Problém s apexem `prvotka.cz` (308 na `www`) trvá, řeší zadavatel ve Vercelu.
+- **Soubory:** všechny sledované změny pracovního stromu, `memory/memory.md`
+
+### 2026-12-07 – SEO audit produkce (`/seo-audit`)
+- **Co:** Audit `https://www.prvotka.cz` (commit `e7611c3`, bez lokálních změn). Výstup v `prvotka.cz-audit/` (FULL-AUDIT-REPORT.md, ACTION-PLAN.md, audit-data.json, findings/, screenshots/). Skóre 72/100.
+- **Proč:** Pokyn zadavatele.
+- **Dopad:** Kód beze změny. Hlavní nález stále stejný: apex `prvotka.cz` přesměrovává 308 na `www`, canonical/sitemapa/JSON-LD/llms.txt míří na apex (viz Otevřené otázky, Doména). Dále `/styleguide` na produkci, LCP v laboratoři 2,6–3,3 s (Playwright, PSI kvóta vyčerpaná, neověřeno Lighthouse), chybí `logo`/`sameAs`/`WebSite` v JSON-LD. Složka `prvotka.cz-audit/` je mimo git (necommitnutá).
+
+### 2026-12-07 – Kontrola anti-ai-slop-web
+- **Co:** Ruční kontrola `src/` podle 11 vzorů skillu `anti-ai-slop-web` (skener `slop_scan.py` ani `references/` v instalaci skillu nejsou). Čisté: gradient v nadpisech, emoji, gradientová pozadí (jen linkování účetní knihy a maska), zakázané fonty (Newsreader, Manrope, JetBrains Mono), výchozí barvy Tailwindu, dlouhé pomlčky v textech, bento, vymyšlené reference, italic a prostrkané verzálky. Hover je jen na klikatelném, vždy jedna změna. Opraveno: uzel „účetní program“ ve workflow měl jako jediný dekorativní ikonu z Lucide (`BookOpenIcon`), nahrazen vlastní `LedgerIcon` (rozevřená účetní kniha s linkováním a sloupcem částek). K barvám briefu přidán komentář `slop-exception: 06` (krémový podklad a téměř černý text předepisuje brief).
+- **Proč:** Na pokyn zadavatele (spuštěný skill).
+- **Dopad:** Lucide zůstává jen u ovládacích prvků (přehrát, šipky, zavřít, menu, fajfky stavu), to vzor 07 nepostihuje. Typy a lint prošly, v prohlížeči neověřeno. Nenasazeno.
+- **Soubory:** `src/components/motifs/DocIcons.tsx`, `src/components/demo/Workflow.tsx`, `src/app/globals.css`, `memory/memory.md`
+
+### 2026-12-07 – Kredit „Vyrobil VIZEON“ v patičce
+- **Co:** Ve spodním řádku patičky (vedle jména, IČO, DPH a roku) je vpravo „Vyrobil VIZEON“, odkaz na `https://vizeon.cz` v novém panelu (`rel="noopener"`). Texty v `cs.footer.madeByPrefix`, `madeByName`, `madeByUrl`.
+- **Proč:** Pokyn zadavatele. Upravuje klíčové rozhodnutí o značkách z téhož dne.
+- **Dopad:** CSP se nemění (jde o odkaz, ne načítaný zdroj). Na mobilu se kredit zalomí do dalšího řádku. Typy a lint prošly. Nenasazeno.
+- **Soubory:** `src/components/layout/SiteFooter.tsx`, `src/content/cs.ts`, `memory/memory.md`
+
 Nejnovější nahoře.
+
+### 2026-12-07 – Na míru: postup Přijít → Pochopit → Postavit → Spustit
+- **Co:** Nový nadpis sekce „Aplikace postavená přesně podle *vašich potřeb*“ a perex „…postaráme se o všechno, od prvního rozhovoru po spuštění“. Pás postupu přestavěný: štítek „Jak spolu postupujeme“, nadpis „Vy nic řešit nemusíte. O všechno se postaráme my.“, čtyři kroky Přijít / Pochopit / Postavit / Spustit jako velká slovesa v akcentní barvě (čísla 01–04 malým mono písmem se šipkou), u každého štítek „děláme my“ srovnaný na jednu linku. Pod kroky pruh „Od vás: Jeden rozhovor a pár skutečných faktur na zkoušku.“ / „Od nás: Všechno ostatní.“ (zvýrazněný `accent-soft`). Animace odhalení kroků zůstala.
+- **Proč:** Na pokyn zadavatele: víc zdůraznit, že aplikaci stavíme na míru a klient nic nemusí dělat.
+- **Dopad:** Žádná nová fakta, kroky přeskládané z dřívějších (rozbor, nastavení, zkouška na skutečných fakturách, zaškolení). „Od vás“ poctivě říká, co klient dodá, aby „nic řešit nemusíte“ nebyl nepravdivý slib. „Přijdeme za vámi“ je nový slib osobní návštěvy (slovo zadavatele), viz Otevřené otázky. Nové klíče `cs.custom.stepsLabel`, `stepOwner`, `split`. Typy, lint, 41 testů prošly, Chromium 360/768/1024/1440 px bez vodorovného scrollu, bez chyb v konzoli (jen varování dev serveru o LCP `/ceo.jpg`, nesouvisí). `PROJECT-BRIEF.md` neupraven. Nenasazeno.
+- **Soubory:** `src/components/sections/ProcessSteps.tsx`, `src/components/sections/Custom.tsx`, `src/content/cs.ts`, `memory/memory.md`
+
+### 2026-12-07 – Ilustrovaný avatar CEO místo fotky
+- **Co:** `public/ceo.jpg` je nově ilustrovaný portrét zadavatele (z `~/Desktop/portret-vizeon-jemne-pixely.png`, převedeno do JPEG kvalita 85, 1122×1402, poměr 4:5, bez osobních metadat). Název souboru zůstal, takže `About.tsx`, `Contact.tsx` a cache hlavička v `next.config.ts` se neměnily. Alt texty: „Ilustrovaný portrét: Kryštof Sobotka, CEO“ (O mně) a „Ilustrovaný portrét: Kryštof Sobotka“ (Kontakt).
+- **Proč:** Na pokyn zadavatele (místo fotky jeho nový avatar).
+- **Dopad:** Alt říká, že jde o ilustraci, ne o fotku. Avatar má tmavé hnědé pozadí, na krémovém podkladu je výraznější než původní fotka. Po nasazení může prohlížeč až den držet starou verzi (`max-age=86400`). Nenasazeno.
+- **Soubory:** `public/ceo.jpg`, `src/content/cs.ts`, `src/components/sections/About.tsx` (komentáře), `AGENTS.md`, `memory/memory.md`
+
+### 2026-12-07 – Jeden podklad pro celý web, sjednocené karty, nový text O mně
+- **Co:** Sekce už nestřídají `paper` a `paper-deep`. Celý web včetně patičky je na `paper` a každou sekci (kromě úvodu) odděluje stejná dvojitá linka účetní knihy přímo v `Section` (prop `tone` zrušen, linky v jednotlivých sekcích smazány). Karty mají jeden styl `bg-sheet` + `border-rule` + `shadow-paper` + `rounded-sm`: formulář v Kontaktu (dřív `paper-deep`), okno aplikace (dřív `rounded-[6px]` a tmavší okraj), fotka CEO, přehrávač videa. Příběh v O mně začíná „Jsem mladý podnikatel a baví mě řešit problémy…“, pak to, co viděl v českém účetnictví, a „Rozhodl jsem se to vyřešit.“ Věta o Vizeonu a Alteno vypadla.
+- **Proč:** Na pokyn zadavatele (sjednotit komponenty a pozadí, nový text O nás).
+- **Dopad:** `paper-deep` zůstává jen uvnitř komponent (lišta okna aplikace, stavové štítky, hover). Na papírovém podkladu se karty odlišují listem `sheet` a stínem. Typy a lint prošly, ověřeno screenshotem v Chromiu 1440 px. Nenasazeno.
+- **Soubory:** `src/components/layout/Section.tsx`, `src/components/layout/SiteFooter.tsx`, `src/components/sections/{Problem,Benefits,About,HowItWorks,Custom,Contact,AppWindow,VideoPlayer}.tsx`, `src/content/cs.ts`, `src/app/styleguide/page.tsx`, `memory/memory.md`
+
+### 2026-12-07 – Odstraněn placeholder „Video připravujeme“
+- **Co:** V sekci Kdo za tím stojí se rámeček s textem „Video připravujeme“ už nevykresluje, blok videa se zobrazí jen při vyplněném `site.videoSrc`. Z `cs.about.video` odstraněn klíč `placeholder`.
+- **Proč:** Na pokyn zadavatele.
+- **Dopad:** Odchylka od briefu/CLAUDE.md („média jako placeholdery s pevným `aspect-ratio`“) jen u videa. Po doplnění `videoSrc` se přehrávač vykreslí sám. Typy prošly. Nenasazeno.
+- **Soubory:** `src/components/sections/About.tsx`, `src/content/cs.ts`, `memory/memory.md`
+
+### 2026-12-07 – Odstraněny zmínky o Alteno z webu
+- **Co:** V příběhu v sekci Kdo za tím stojí (`cs.about.story`) nahrazeno „Když jsme rozjížděli Alteno, volal jsem…“ za „Při hledání zakázek jsem volal…“. Z komentářů v `InvoiceDemo.tsx` a `CustomShowcase.tsx` odstraněn odkaz na Alteno. Brief 6.2 a 6.8 a AGENTS.md srovnány.
+- **Proč:** Na pokyn zadavatele: Alteno nikde na webu.
+- **Dopad:** Na webu ani v `/llms.txt` už Alteno není. Vizeon ani ZakazIQ v textech webu nejsou. Zmínky v briefu (inspirace designem a tónem podle alteno.cz) a v CLAUDE.md zůstaly, na web se nedostávají. Typy prošly. Nenasazeno.
+- **Soubory:** `src/content/cs.ts`, `src/components/demo/InvoiceDemo.tsx`, `src/components/sections/CustomShowcase.tsx`, `PROJECT-BRIEF.md`, `AGENTS.md`, `memory/memory.md`
+
+### 2026-12-07 – Sekce Co vám to přinese: konkrétní situace místo kategorií
+- **Co:** Tabulka „Čas / Faktur za den / Peníze / Chyby / Přehled / Bezpečnost“ s fajfkami a slogany nahrazena pěti situacemi z měsíce: faktura v PDF, fotka z mobilu, dvě sazby DPH, stejná faktura dvakrát, klient chce fakturu z března. Každý řádek: situace + ukázkový název souboru (mono), co se děje dnes, a na listu Prvotky stavový štítek jako v aplikaci (zelený, nebo oranžový „ke kontrole“, „duplicita, mimo export“) + jedna věta. Nadpis „Pět faktur z obyčejného měsíce“, perex bez slibů. Poznámka pod čarou označuje soubory a dodavatele jako ukázkové.
+- **Proč:** Zadavatel: sekce působila „strašně fake“. Příčina: šablonový vzor před/po s fajfkami, abstraktní kategorie a slogany bez čeho by se dalo ověřit, vlevo slaměný panák („Tolik, kolik stihnete přepsat“).
+- **Dopad:** Žádné nové tvrzení o produktu, jen to, co stránka říká jinde (vytěžení PDF/sken/fotka, přepočet součtů a DPH, označení, duplicity mimo export, hledání). Řádky „Peníze“ a „Bezpečnost / přístup“ vypadly, duplikovaly sekci Na míru (poplatek za doklad, přístup, slib o datech zůstává tam). Řádek s cenou při `showPrice` zachovaný. Fajfka z loga se v sekci už nepoužívá. Typy, lint, 41 testů prošly, ověřeno v Chromu 1440 a 390 px, 0 chyb v konzoli. Nenasazeno.
+- **Soubory:** `src/content/cs.ts`, `src/components/sections/Benefits.tsx`, `PROJECT-BRIEF.md`, `memory/memory.md`
+
+### 2026-12-07 – Odstraněny značky za produktem (Alteno, Vizeon, ZakazIQ)
+- **Co:** Zrušen pás značek pod sekcí Kdo za tím stojí (`BrandMarquee`), sloupec „Značky“ v patičce (patička má tři sloupce), věta „Značky za produktem: …“ v `/llms.txt`, pole `site.brands` a typ `Brand`, texty `cs.about.brands` a `cs.footer.brandsTitle`, CSS animace `marquee` a loga v `public/brands/`.
+- **Proč:** Na pokyn zadavatele. Nahrazuje brief 6.10 (pás značek) a 6.11 (odkazy na značky v patičce).
+- **Dopad:** Na webu nezůstala žádná nekonečná animace. Zmínky Alteno a Vizeon v příběhu zakladatele (`cs.about.story`) zůstaly, nejde o pás značek. Lint, typy a build prošly.
+- **Soubory:** `src/components/sections/About.tsx`, `src/components/sections/BrandMarquee.tsx` (smazán), `src/components/layout/SiteFooter.tsx`, `src/config/site.ts`, `src/content/cs.ts`, `src/app/llms.txt/route.ts`, `src/app/globals.css`, `public/brands/` (smazáno), `AGENTS.md`, `memory/memory.md`
+
+### 2026-12-07 – Odstraněn citát zakladatele v „Proč to řešit“
+- **Co:** Smazán úvodní citát „Když jsme rozjížděli Alteno, obvolávali jsme účetní kvůli novým zakázkám. Všichni řešili to samé.“ i s podpisem „Kryštof Sobotka, CEO“. Sekce začíná rovnou blokem „Co se děje dnes“ (bez horního odsazení navíc).
+- **Proč:** Na pokyn zadavatele.
+- **Dopad:** Klíč `cs.proc.story` zrušen, z `Problem.tsx` odstraněn nepoužitý import `site`. Příběh o Alteno zůstává jen v sekci O mně. Brief 6.2 upraven na tři kroky.
+- **Soubory:** `src/components/sections/Problem.tsx`, `src/content/cs.ts`, `PROJECT-BRIEF.md`, `memory/memory.md`
 
 ### 2026-10-22 – Upgrade Next.js 16.3.8 → 16.4.2
 - **Co:** `next` a `eslint-config-next` zvednuté na 16.4.2 (přesná verze). `npm audit --omit=dev` bez nálezů.

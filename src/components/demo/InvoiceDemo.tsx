@@ -11,7 +11,7 @@ import { Stamp } from "@/components/motifs/Stamp";
 
 /**
  * Interaktivní demo „Přijde na stůl → Aplikace zpracuje → Odejde hotové“
- * (brief, část 6.3, princip převzatý z Alteno). Řízené jedním stavovým
+ * (brief, část 6.3). Řízené jedním stavovým
  * automatem: idle → reading → checking → done | warning.
  * Stav se oznamuje přes `aria-live="polite"`. Při omezených animacích
  * se rovnou ukáže výsledek.

@@ -1,41 +1,52 @@
 import { site } from "@/config/site";
 import { cs } from "@/content/cs";
 import { Section, SectionTitle } from "@/components/layout/Section";
-import { LogoFull, MARK } from "@/components/motifs/LogoMark";
+import { LogoFull } from "@/components/motifs/LogoMark";
 import { withPlaceholders } from "@/components/motifs/Placeholder";
 import { RichText } from "@/components/motifs/RichText";
 
 /**
- * (05) Co vám to přinese. Porovnání „dnes ručně / s Prvotkou“ jako stránka
- * účetní knihy. Sloupec Prvotky leží na listu papíru s logem v záhlaví,
- * odrážky jsou fajfka z loga. Na mobilu karta na řádek, obě strany najednou.
- * Řádek s cenou jen při `site.showPrice`.
+ * (05) Co vám to přinese. Konkrétní situace z měsíce („fotka z mobilu“, „dvě
+ * sazby DPH“) místo kategorií. Vlevo co přijde, uprostřed co se s tím dělá
+ * dnes, vpravo na listu papíru stav, jaký ukáže aplikace, a jedna věta.
+ * Na mobilu karta na řádek. Řádek s cenou jen při `site.showPrice`.
  */
 interface Row {
   label: string;
+  file: string;
   manual: string;
-  app: { title: string; text: string };
+  app: { status: string; tone: string; text: string };
 }
 
-/** Fajfka ze znaku loga jako odrážka. */
-function Tick({ className }: { className?: string }) {
+/** Stav ve stylu aplikace: zelený, nebo varování ke kontrole. */
+function Status({ status, tone }: { status: string; tone: string }) {
+  const warn = tone === "warn";
   return (
-    <svg viewBox="222 346 274 236" aria-hidden="true" className={className}>
-      <path d={MARK.check} fill="none" stroke="currentColor" strokeWidth={46} />
-    </svg>
+    <span
+      className={`inline-flex items-center gap-2 rounded-[4px] px-2 py-1 font-mono text-[0.78rem] leading-none ${
+        warn ? "bg-warn-soft text-warn-ink" : "bg-accent-soft text-accent-strong"
+      }`}
+    >
+      <span aria-hidden="true" className={`size-1.5 rounded-full ${warn ? "bg-warn" : "bg-accent"}`} />
+      {withPlaceholders(status)}
+    </span>
   );
 }
 
 function AppValue({ app }: { app: Row["app"] }) {
   return (
-    <span className="flex gap-3">
-      <Tick className="mt-[0.45em] h-3 w-auto shrink-0 text-accent" />
-      <span>
-        <span className="block font-semibold leading-snug text-ink">{withPlaceholders(app.title)}</span>
-        <span className="mt-1 block text-[0.95rem] leading-relaxed text-ink-muted">
-          {withPlaceholders(app.text)}
-        </span>
-      </span>
+    <span className="block">
+      <Status status={app.status} tone={app.tone} />
+      <span className="mt-2.5 block leading-relaxed text-ink">{withPlaceholders(app.text)}</span>
+    </span>
+  );
+}
+
+function File({ value }: { value: string }) {
+  if (!value) return null;
+  return (
+    <span className="mt-1.5 block break-words font-mono text-[0.78rem] leading-snug text-ink-muted">
+      {value}
     </span>
   );
 }
@@ -49,7 +60,7 @@ export function Benefits() {
   const rows: Row[] = [...benefits.rows, ...(site.showPrice ? [benefits.costRow] : [])];
 
   return (
-    <Section id="prinos" tone="deep" spacing="pt-20 pb-24 lg:pt-28 lg:pb-28">
+    <Section id="prinos" spacing="pt-20 pb-24 lg:pt-28 lg:pb-28">
       <SectionTitle id="prinos">
         <RichText text={benefits.title} />
       </SectionTitle>
@@ -59,7 +70,7 @@ export function Benefits() {
       <div className="relative mt-14 hidden md:block">
         <div
           aria-hidden="true"
-          className="absolute inset-y-0 right-0 w-[46%] rounded-[var(--radius)] border-t-2 border-accent bg-sheet shadow-paper"
+          className="absolute inset-y-0 right-0 w-[46%] rounded-sm border-t-2 border-accent bg-sheet shadow-paper"
         />
         <table className="relative w-full table-fixed border-collapse text-left">
           <caption className="visually-hidden">
@@ -95,6 +106,7 @@ export function Benefits() {
                   <span className="mt-1 block font-heading text-[1.3rem] leading-tight text-ink">
                     {row.label}
                   </span>
+                  <File value={row.file} />
                 </th>
                 <td className="py-6 pr-8 align-top leading-relaxed text-ink-muted">
                   {withPlaceholders(row.manual)}
@@ -121,7 +133,8 @@ export function Benefits() {
                 <Index value={index + 1} />
                 <span className="font-heading text-[1.25rem] leading-tight">{row.label}</span>
               </p>
-              <div className="mt-3 rounded-[var(--radius)] border-t-2 border-accent bg-sheet p-4 shadow-paper">
+              <File value={row.file} />
+              <div className="mt-3 rounded-sm border-t-2 border-accent bg-sheet p-4 shadow-paper">
                 <AppValue app={row.app} />
               </div>
               <p className="mt-3 text-[0.9rem] leading-relaxed text-ink-muted">

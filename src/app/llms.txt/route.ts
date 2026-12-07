@@ -17,7 +17,7 @@ ${site.name} je aplikace na míru pro účetní kanceláře v České republice.
 
 Podporované účetní programy: ${site.accountingPrograms.join(", ")}.
 
-Provozovatel: ${site.ceo}, IČO ${site.ico}, OSVČ, neplátce DPH. Značky za produktem: ${site.brands.map((brand) => brand.name).join(", ")}.
+Provozovatel: ${site.ceo}, IČO ${site.ico}, OSVČ, neplátce DPH.
 
 ## Kontakt
 
